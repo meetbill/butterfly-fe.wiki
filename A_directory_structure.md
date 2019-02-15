@@ -1,3 +1,4 @@
+```
 ├── api
 ├── css
 │   ├── app.css  # 应用主样式
@@ -31,3 +32,4 @@
     ├── angular # Angular 插件
     ├── assets  # Angulr 插件
     └── jquery  # jQuery 插件
+```
