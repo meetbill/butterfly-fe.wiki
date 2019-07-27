@@ -15,7 +15,7 @@
 
 我们可以看到，多出一个工单管理。然而，现在点击这个工单管理不起作用的，因为还没有 app.order.list 模块。现在我们来创建这个模块。
 
-找到 src/js/config.router.js ，并在文件中添加以下代码（添加到什么位置，自己凭经验看着办）：
+找到 static/js/config.router.js ，并在文件中添加以下代码（添加到什么位置，自己凭经验看着办）：
 ```
 // order
 .state('app.order', {
@@ -28,4 +28,19 @@
      templateUrl: 'tpl/app_order_list.html'
 })
 ```
+然后还要添加两个页面，创建页面 src/tpl/app_order.html ，注意应使用 UTF-8 编码，内容如下 ：
+```
+<div class="bg-light lter b-b wrapper-md">
+     <h1 class="m-n font-thin h3">工单管理 <kbd class="pull-right">Order Manager</kbd></h1>
+</div>
+<div ui-view>
+     <!-- 子模块的内容将会显示在 ui-view 里面 -->
+</div>
+```
+
+再创建页面 static/tpl/app_order_list.html，注意应使用 UTF-8 编码，内容如下：
+```
+<div>这是工单列表</div>
+```
+
  
