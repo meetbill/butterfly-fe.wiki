@@ -1,4 +1,15 @@
+
+<!-- vim-markdown-toc GFM -->
+
+* [1 整体结构](#1-整体结构)
+* [2 内部代码](#2-内部代码)
+    * [2.1 配置](#21-配置)
+* [2.2 路由](#22-路由)
+
+<!-- vim-markdown-toc -->
+## 1 整体结构
 ```
+static
 ├── api
 ├── css
 │   ├── app.css  # 应用主样式
@@ -33,3 +44,21 @@
     ├── assets  # Angulr 插件
     └── jquery  # jQuery 插件
 ```
+
+## 2 内部代码
+### 2.1 配置
+
+> static/js/main.js
+```
+$scope.app
+配置了 app 名称（name）、版本（version）以及颜色（color） 和界面配置（settings）
+
+$scope.langs
+配置了语言（langs） 
+```
+## 2.2 路由
+
+Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
+
+> static/js/config.router.js
+
