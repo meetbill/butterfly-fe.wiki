@@ -4,7 +4,7 @@
 * [1 整体结构](#1-整体结构)
 * [2 内部代码](#2-内部代码)
     * [2.1 配置](#21-配置)
-* [2.2 路由](#22-路由)
+    * [2.2 路由](#22-路由)
 
 <!-- vim-markdown-toc -->
 ## 1 整体结构
@@ -56,7 +56,7 @@ $scope.app
 $scope.langs
 配置了语言（langs） 
 ```
-## 2.2 路由
+### 2.2 路由
 
 Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
 
