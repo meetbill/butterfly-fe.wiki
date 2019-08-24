@@ -26,7 +26,7 @@ static
 │   ├── app.material.js
 │   ├── config.js
 │   ├── config.lazyload.js
-│   ├── config.router.js
+│   ├── config.router.js  # 路由
 │   ├── controllers  # 组件控制器
 │   ├── directives
 │   ├── filters
