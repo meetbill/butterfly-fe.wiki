@@ -5,6 +5,7 @@
 * [2 内部代码](#2-内部代码)
     * [2.1 配置](#21-配置)
     * [2.2 路由](#22-路由)
+* [3 html 文件](#3-html-文件)
 
 <!-- vim-markdown-toc -->
 ## 1 整体结构
@@ -62,3 +63,103 @@ Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
 
 > static/js/config.router.js
 
+## 3 html 文件
+
+```
+├── tpl
+│   ├── app.html
+│   ├── app_calendar.html
+│   ├── app_dashboard_v1.html
+│   ├── app_dashboard_v2.html
+│   ├── app_dashboard_v3.html
+│   ├── apps_contact.html
+│   ├── apps_note.html
+│   ├── apps_note_material.html
+│   ├── apps_todo.html
+│   ├── apps_weather.html
+│   ├── blank.html
+│   ├── blocks
+│   │   ├── aside.html          # 点击顶部的用户图标时的左侧栏展示 
+│   │   ├── aside.music.html
+│   │   ├── aside.right.html
+│   │   ├── header.html         # 界面顶部
+│   │   ├── header.music.html
+│   │   ├── material.aside.html
+│   │   ├── material.header.html
+│   │   ├── material.layout.html
+│   │   ├── material.nav.html
+│   │   ├── nav.html             # 菜单栏
+│   │   ├── page_footer.html     # 界面底部展示
+│   │   └── settings.html        # 布局设置
+│   ├── docs.html
+│   ├── form_editor.html
+│   ├── form_elements.html
+│   ├── form_fileupload.html
+│   ├── form_imagecrop.html
+│   ├── form_select.html
+│   ├── form_slider.html
+│   ├── form_validation.html
+│   ├── form_wizard.html
+│   ├── form_xeditable.html
+│   ├── layout.html
+│   ├── layout_app.html
+│   ├── layout_footer_fullwidth.html
+│   ├── layout_footer_mobile.html
+│   ├── layout_fullwidth.html
+│   ├── layout_mobile.html
+│   ├── mail.detail.html
+│   ├── mail.html
+│   ├── mail.list.html
+│   ├── mail.new.html
+│   ├── material
+│   │   ├── button.html
+│   │   ├── card.html
+│   │   ├── color.html
+│   │   ├── dialog.tmpl.html
+│   │   ├── form.html
+│   │   ├── icon.html
+│   │   ├── list.html
+│   │   ├── ngmaterial.html
+│   │   └── toast.tmpl.html
+│   ├── modal.form.html
+│   ├── modal.html
+│   ├── music.detail.html
+│   ├── music.genres.html
+│   ├── music.home.html
+│   ├── music.html
+│   ├── music.mtv.detail.html
+│   ├── music.mtv.html
+│   ├── music.player.html
+│   ├── music.playlist.html
+│   ├── page_404.html
+│   ├── page_forgotpwd.html
+│   ├── page_invoice.html
+│   ├── page_lockme.html
+│   ├── page_post.html
+│   ├── page_price.html
+│   ├── page_profile.html
+│   ├── page_search.html
+│   ├── page_signin.html
+│   ├── page_signup.html
+│   ├── table_datatable.html
+│   ├── table_editable.html
+│   ├── table_footable.html
+│   ├── table_grid.html
+│   ├── table_smart.html
+│   ├── table_static.html
+│   ├── table_uigrid.html
+│   ├── ui_bootstrap.html
+│   ├── ui_buttons.html
+│   ├── ui_chart.html
+│   ├── ui_googlemap.html
+│   ├── ui_grid.html
+│   ├── ui_icons.html
+│   ├── ui_jvectormap.html
+│   ├── ui_portlet.html
+│   ├── ui_scroll.html
+│   ├── ui_sortable.html
+│   ├── ui_timeline.html
+│   ├── ui_toaster.html
+│   ├── ui_tree.html
+│   └── ui_widgets.html
+```
