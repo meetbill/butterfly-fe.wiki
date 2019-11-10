@@ -1,4 +1,17 @@
+## javascript 基础
+
+<!-- vim-markdown-toc GFM -->
+
+* [javascript 的三种对话框 alert()、confirm()、prompt()的区别和联系：](#javascript-的三种对话框-alertconfirmprompt的区别和联系)
+    * [警告框alert()](#警告框alert)
+    * [确认框confirm()](#确认框confirm)
+    * [提示框prompt()](#提示框prompt)
+* [JavaScript splice()方法在循环中只删除一部分解决方法](#javascript-splice方法在循环中只删除一部分解决方法)
+
+<!-- vim-markdown-toc -->
+
 ## javascript 的三种对话框 alert()、confirm()、prompt()的区别和联系：
+
 ```
 //====================== JS最常用三种弹出对话框 ========================  
   
@@ -44,3 +57,9 @@ confirm是确认框，两个按钮，确定或者取消，返回true或false。�
 ### 提示框prompt()
 
 prompt是提示框，返回输入的消息，或者其默认值提示框经常用于提示用户在进入页面前输入某个值。当提示框出现后，用户需要输入某个值，然后点击确认或取消按钮才能继续操纵。如果用户点击确认，那么返回值为输入的值。如果用户点击取消，那么返回值为 null。语法：prompt("文本","默认值")
+
+## JavaScript splice()方法在循环中只删除一部分解决方法
+
+[Link](https://blog.csdn.net/csdnlinyongsheng/article/details/99958866)
+
+解决方法---倒序循环法
