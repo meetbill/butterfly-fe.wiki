@@ -9,16 +9,86 @@ Changelog
 > 官方 Angulr
 ```
 * Update angularjs to 1.5.8
-* Update angular-ui-select to 0.19.4
+--------/src/static/vendor/angular/angular-animate/angular-animate.js
+--------/src/static/vendor/angular/angular-aria/angular-aria.js
+--------/src/static/vendor/angular/angular-cookies/angular-cookies.js
+--------/src/static/vendor/angular/angular-messages/angular-messages.js
+--------/src/static/vendor/angular/angular-resource/angular-resource.js
+--------/src/static/vendor/angular/angular-sanitize/angular-sanitize.js
+--------/src/static/vendor/angular/angular-touch/angular-touch.js
+--------/src/static/vendor/angular/angular-material/angular-material.css
+--------/src/static/vendor/angular/angular/angular.js
+* Update angular-ui-select to 0.19.4(原版本 0.8.3)
 * VFix css issue on Chrome53
 * Fix vbox on small screen
 ```
 
-> Pine_angulr
+> Pine_angulr(相对于官方 Angulr)
 ```
-(1)更新 pine-Angulr/src/static/vendor 下的 angular、assets，jquery 包为 Angulr 2.2.1 的库
-(2)添加 pine-Angulr/src/static/vendor/angular/angular-bootstrap/angular-locale_zh-cn.js 
-(3)添加 pine-Angulr/src/static/vendor/vendor/jquery/bower-jvectormap/jquery-jvectormap-cn-mill-en.js
+(1)更新 /src/static/vendor 下的 angular、assets，jquery 包为 Angulr 2.2.1 的库
+(2)添加 /src/static/vendor/angular/angular-bootstrap/angular-locale_zh-cn.js 
+//地图相关
+(3)添加 /src/static/vendor/vendor/jquery/bower-jvectormap/jquery-jvectormap-cn-mill-en.js
+//JavaScript 日期处理类库
+(4)添加 /src/static/vendor/jquery/moment/moment-use-zhcn.js
+(5)添加 /src/static/vendor/jquery/moment/moment-with-locales.js
+//表格-数据表格
+(6)修改 /src/static/vendor/jquery/plugins/integration/bootstrap/3/dataTables.bootstrap.js
+-----------原
+/* Set the defaults for DataTables initialisation */
+$.extend( true, DataTable.defaults, {
+	dom:
+		"<'row'<'col-sm-6'l><'col-sm-6'f>>" +
+		"<'row'<'col-sm-12'tr>>" +
+		"<'row'<'col-sm-6'i><'col-sm-6'p>>",
+	renderer: 'bootstrap'
+} );
+-----------现
+/* Set the defaults for DataTables initialisation */
+$.extend( true, DataTable.defaults, {
+	dom:
+		"<'row'<'col-sm-6'l><'col-sm-6'f>>" +
+		"<'row'<'col-sm-12'tr>>" +
+		"<'row'<'col-sm-6'i><'col-sm-6'p>>",
+	renderer: 'bootstrap',
+	language: {
+	    "sProcessing": "处理中...",
+	    "sLengthMenu": "显示 _MENU_ 项结果",
+	    "sZeroRecords": "没有匹配结果",
+	    "sInfo": "显示第 _START_ 至 _END_ 项结果，共 _TOTAL_ 项",
+	    "sInfoEmpty": "显示第 0 至 0 项结果，共 0 项",
+	    "sInfoFiltered": "(由 _MAX_ 项结果过滤)",
+	    "sInfoPostFix": "",
+	    "sSearch": "搜索:",
+	    "sUrl": "",
+	    "sEmptyTable": "表中数据为空",
+	    "sLoadingRecords": "载入中...",
+	    "sInfoThousands": ",",
+	    "oPaginate": {
+	        "sFirst": "首页",
+	        "sPrevious": "上页",
+	        "sNext": "下页",
+	        "sLast": "末页"
+	    },
+	    "oAria": {
+	        "sSortAscending": ": 以升序排列此列",
+	        "sSortDescending": ": 以降序排列此列"
+	    }
+	}
+} );
+
+```
+
+> 未进行合并的的操作
+```
+(1)表格-分条表格 的搜索框中的 Search
+-----------此处可修改 /src/static/vendor/jquery/footable/v3/js/footable.js 中 【placeholder: 'Search'】修改为 【placeholder: '搜索',】 
+```
+
+> 删除的文件(相对于 Pine-angulr 2.2.0)
+```
+/src/static/vendor/jquery/bower-jvectormap/jquery-jvectormap-1.2.2.css
+/src/static/vendor/jquery/fullcalendar/dist/locale-all.js
 ```
 ## 2.2.0
 
