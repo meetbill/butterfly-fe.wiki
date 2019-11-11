@@ -5,6 +5,7 @@
 * [2 内部代码](#2-内部代码)
     * [2.1 配置](#21-配置)
     * [2.2 路由](#22-路由)
+        * [路由嵌套](#路由嵌套)
 * [3 html 文件](#3-html-文件)
 
 <!-- vim-markdown-toc -->
@@ -55,13 +56,28 @@ $scope.app
 配置了 app 名称（name）、版本（version）以及颜色（color） 和界面配置（settings）
 
 $scope.langs
-配置了语言（langs） 
+配置了语言（langs）
 ```
 ### 2.2 路由
 
 Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
 
 > static/js/config.router.js
+
+[ui-router 使用](https://www.jianshu.com/p/679434ea3017)
+
+#### 路由嵌套
+路由嵌套包括了状态嵌套和视图嵌套，状态嵌套就是在注册状态时，建立状态树（父子状态关系）；视图嵌套，就是在父状态的模板中需要有一个 ui-view 标签，它用来加载子状态的模板内容。
+
+Angulr 的路由嵌套使用的 . 来进行嵌套
+
+```
+templateUrl: layout // 这个 layout 就是主页面的左侧栏以及顶栏
+var layout = "static/tpl/app.html";
+-------------------------------------------------Include
+static/tpl/blocks/header.html ------------头
+static/tpl/blocks/aside.html--------------左侧菜单
+```
 
 ## 3 html 文件
 
@@ -79,7 +95,7 @@ Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
 │   ├── apps_weather.html
 │   ├── blank.html
 │   ├── blocks
-│   │   ├── aside.html          # 点击顶部的用户图标时的左侧栏展示 
+│   │   ├── aside.html          # 点击顶部的用户图标时的左侧栏展示
 │   │   ├── aside.music.html
 │   │   ├── aside.right.html
 │   │   ├── header.html         # 界面顶部
@@ -163,3 +179,4 @@ Angulr 使用 [UI-Router](https://github.com/angular-ui/ui-router)  实现路由
 │   ├── ui_tree.html
 │   └── ui_widgets.html
 ```
+
