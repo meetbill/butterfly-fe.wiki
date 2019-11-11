@@ -12,5 +12,6 @@ AngularJS v1.4.7
 >   * [语言设置](https://github.com/meetbill/pine-Angulr/wiki/A_lang)
 > * Angulr 组件
 >   * [angular-xeditable](https://github.com/meetbill/pine-Angulr/wiki/angular-xeditable)
+> * [Angulr 更新日志](https://github.com/meetbill/pine-Angulr/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/pine-Angulr/wiki/A_start)
