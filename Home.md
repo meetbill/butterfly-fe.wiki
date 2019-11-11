@@ -1,7 +1,7 @@
 Welcome to the pine-Angulr wiki!
 > 版本
 ```
-AngularJS v1.4.7
+AngularJS v1.5.8
 ```
 
 > * JS 基础
