@@ -4,7 +4,7 @@ Changelog
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
 
-## 2.2.1
+## 2.2.1 20191111
 
 > 官方 Angulr
 ```
@@ -32,3 +32,4 @@ Changelog
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
 [PEP-440]: https://www.python.org/dev/peps/pep-0440/
+
