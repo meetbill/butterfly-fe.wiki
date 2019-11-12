@@ -57,6 +57,38 @@ static/js/main.js
 #### $scope.app
 配置了 app 名称（name）、版本（version）以及颜色（color） 和界面配置（settings）
 
+```
+// config
+$scope.app = {
+    //name: 'Angulr UI',
+    name: 'Pine',
+    version: '2.2.1',
+    // for chart colors
+    color: {
+      primary: '#7266ba', //深蓝色
+      info:    '#23b7e5', //青色
+      success: '#27c24c', //绿色
+      warning: '#fad733', //橘黄色
+      danger:  '#f05050', //红色
+      light:   '#e8eff0', //灰白色
+      dark:    '#3a3f51', //黑色
+      black:   '#1c2b36'  //黑色
+    },
+    settings: {
+      themeID: 1,
+      navbarHeaderColor: 'bg-black',
+      navbarCollapseColor: 'bg-white-only',
+      asideColor: 'bg-black',
+      headerFixed: true,   //冻结顶部,如果设置为 false，则网页内容过长时，往上翻时，顶部会被翻上去
+      asideFixed: false,   //冻结侧边栏
+      asideFolded: false,  //折叠侧边栏
+      asideDock: false,    //顶部停靠侧边栏,设置为 true 时，菜单栏会移动到顶部
+      container: false     //盒模型布局
+    }
+}
+```
+[颜色查看工具](https://www.fontke.com/tool/rgb/7266ba/)
+
 > $scope.app.settings
 ```
 //本地储存
