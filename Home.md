@@ -30,7 +30,7 @@ https://scotch.io/tutorials/angularjs-best-practices-directory-structure
 
 https://github.com/toddmotto/angularjs-styleguide
 
-https://github.com/johnpapa/angularjs-styleguide(中文：http://blog.csdn.net/df4gg55/article/details/41046379)
+https://github.com/johnpapa/angularjs-styleguide (中文：http://blog.csdn.net/df4gg55/article/details/41046379)
 
 【UI】
 
