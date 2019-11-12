@@ -4,6 +4,8 @@
 * [1 整体结构](#1-整体结构)
 * [2 内部代码](#2-内部代码)
     * [2.1 配置](#21-配置)
+        * [$scope.app](#scopeapp)
+        * [$scope.langs](#scopelangs)
     * [2.2 路由](#22-路由)
         * [路由嵌套](#路由嵌套)
 * [3 html 文件](#3-html-文件)
@@ -50,12 +52,23 @@ static
 ## 2 内部代码
 ### 2.1 配置
 
-> static/js/main.js
-```
-$scope.app
+static/js/main.js
+
+#### $scope.app
 配置了 app 名称（name）、版本（version）以及颜色（color） 和界面配置（settings）
 
-$scope.langs
+> $scope.app.settings
+```
+//本地储存
+$scope.app.settings = $localStorage.settings;
+
+//监听 settings 变化
+$scope.$watch('app.settings', function(){},true)
+```
+[$scope里的$watch方法](https://www.jianshu.com/p/ed1da723fc04)
+
+#### $scope.langs
+```
 配置了语言（langs）
 ```
 ### 2.2 路由
@@ -179,4 +192,5 @@ static/tpl/blocks/aside.html--------------左侧菜单
 │   ├── ui_tree.html
 │   └── ui_widgets.html
 ```
+
 
