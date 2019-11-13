@@ -13,6 +13,7 @@ AngularJS v1.5.8
 > * Angulr 组件
 >   * [angular-xeditable](https://github.com/meetbill/pine-Angulr/wiki/angular-xeditable)
 >   * [angular-auth](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
+>   * [ngstorage](https://github.com/meetbill/pine-Angulr/wiki/ngstorage)
 > * [Pine-Angulr 更新日志](https://github.com/meetbill/pine-Angulr/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/pine-Angulr/wiki/A_start)
