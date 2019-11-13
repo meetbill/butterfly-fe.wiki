@@ -29,9 +29,9 @@ static
 │   ├── app.js
 │   ├── app.material.js
 │   ├── config.js
-│   ├── config.lazyload.js
-│   ├── config.router.js  # 路由
-│   ├── controllers  # 组件控制器
+│   ├── config.lazyload.js # 延迟加载模块
+│   ├── config.router.js   # 路由
+│   ├── controllers        # 组件控制器
 │   ├── directives
 │   ├── filters
 │   ├── main.js
