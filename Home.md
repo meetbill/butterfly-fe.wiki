@@ -9,6 +9,7 @@ AngularJS v1.5.8
 >   * [angularjs](https://github.com/meetbill/pine-Angulr/wiki/angularjs)
 >     * [angular-http](https://github.com/meetbill/pine-Angulr/wiki/angular-http)
 >     * [angular-service](https://github.com/meetbill/pine-Angulr/wiki/angular-service)
+>     * [angular-module](https://github.com/meetbill/pine-Angulr/wiki/angular-module)
 > * Angulr
 >   * [项目目录结构](https://github.com/meetbill/pine-Angulr/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/pine-Angulr/wiki/A_lang)
