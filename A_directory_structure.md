@@ -28,7 +28,7 @@ static
 │   ├── app  # 功能模块控制器
 │   ├── app.js
 │   ├── app.material.js
-│   ├── config.js
+│   ├── config.js          # module 配置块
 │   ├── config.lazyload.js # 延迟加载模块
 │   ├── config.router.js   # 路由
 │   ├── controllers        # 组件控制器
