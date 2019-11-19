@@ -18,3 +18,18 @@ var service = new 被注册函数()
 相当于
 var service = new 被注册函数().$get()
 ```
+
+### provider、factory、service三者的关系
+```
+app.provider('myDate', { 
+    $get: function() { 
+      return new Date(); 
+    }
+});
+//可以写成
+app.factory('myDate', function(){ 
+  return new Date();
+});
+//可以写成
+app.service('myDate', Date);
+```
