@@ -1,4 +1,9 @@
 ## module
+angular模块通过angular.module(name,requires, configFn)方法生成：
+
+> * 参数 name 是模块名称；
+> * 参数 requires表示依赖模块数组。如果不设置 requires 参数，调用 angular.module(name) 方法表示获取这个模块；因此，如果确定新模块没有依赖关 系，必须设置 requires 为空数组[]；
+> * 参数 configFn 是方法或数组，负责在模块初始化时做一些配置，如果是数组，最后一个元素必须是方法。
 ### module 配置块（config）和 运行块（run）
 > 配置块
 ```
