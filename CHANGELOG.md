@@ -3,6 +3,11 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.1 20191120
+> 修改
+
+添加 [angular-jwt](https://github.com/auth0/angular-jwt) 0.1.11
+
 
 ## 2.2.1 20191111
 
