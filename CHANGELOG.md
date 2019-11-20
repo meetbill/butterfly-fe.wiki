@@ -98,6 +98,10 @@ $.extend( true, DataTable.defaults, {
 ```
 这个版本在登录页会自动跳转到界面只显示 null 的界面
 ```
+> 更新
+```
+相对于原 Angulr , Pine-angulr 表达式 {{expression}} 修改为 `__expression__`
+```
 
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
