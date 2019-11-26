@@ -40,3 +40,6 @@ https://github.com/johnpapa/angular-styleguide/blob/master/a1/i18n/zh-CN.md
 https://material.angularjs.org/#/demo/material.components.slider
 
 http://angular-ui.github.io/bootstrap/#/collapse
+
+## 他山之石
+https://github.com/baidu/amis
