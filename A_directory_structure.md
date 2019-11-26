@@ -2,6 +2,8 @@
 <!-- vim-markdown-toc GFM -->
 
 * [1 整体结构](#1-整体结构)
+    * [1.1 static](#11-static)
+    * [1.2 templates](#12-templates)
 * [2 内部代码](#2-内部代码)
     * [2.1 配置](#21-配置)
         * [$scope.app](#scopeapp)
@@ -12,6 +14,7 @@
 
 <!-- vim-markdown-toc -->
 ## 1 整体结构
+### 1.1 static
 ```
 static
 ├── api
@@ -48,6 +51,18 @@ static
     ├── assets  # Angulr 插件
     └── jquery  # jQuery 插件
 ```
+### 1.2 templates
+
+```
+index.html       # 主要风格 UI 界面（演示：http://flatfull.com/themes/angulr/angular）
+index.rtl.html   # 反转风格 UI 界面（演示：http://flatfull.com/themes/angulr/angular/index.rtl.html）
+material.html    # 工匠风格 UI 界面（演示：http://flatfull.com/themes/angulr/angular/material.html）
+```
+
+> 如下未放到 pine-Angulr
+```
+音乐平台 UI 界面：http://flatfull.com/themes/angulr/angular/#/music/home
+```
 
 ## 2 内部代码
 ### 2.1 配置
@@ -65,25 +80,25 @@ $scope.app = {
     version: '2.2.1',
     // for chart colors
     color: {
-      primary: '#7266ba', //深蓝色
-      info:    '#23b7e5', //青色
-      success: '#27c24c', //绿色
-      warning: '#fad733', //橘黄色
-      danger:  '#f05050', //红色
-      light:   '#e8eff0', //灰白色
-      dark:    '#3a3f51', //黑色
-      black:   '#1c2b36'  //黑色
+      primary: '#7266ba', // 深蓝色
+      info:    '#23b7e5', // 青色
+      success: '#27c24c', // 绿色
+      warning: '#fad733', // 橘黄色
+      danger:  '#f05050', // 红色
+      light:   '#e8eff0', // 灰白色
+      dark:    '#3a3f51', // 黑色
+      black:   '#1c2b36'  // 黑色
     },
     settings: {
       themeID: 1,
       navbarHeaderColor: 'bg-black',
       navbarCollapseColor: 'bg-white-only',
       asideColor: 'bg-black',
-      headerFixed: true,   //冻结顶部,如果设置为 false，则网页内容过长时，往上翻时，顶部会被翻上去
-      asideFixed: false,   //冻结侧边栏
-      asideFolded: false,  //折叠侧边栏
-      asideDock: false,    //顶部停靠侧边栏,设置为 true 时，菜单栏会移动到顶部
-      container: false     //盒模型布局
+      headerFixed: true,   // 冻结顶部，如果设置为 false，则网页内容过长时，往上翻时，顶部会被翻上去
+      asideFixed: false,   // 冻结侧边栏
+      asideFolded: false,  // 折叠侧边栏
+      asideDock: false,    // 顶部停靠侧边栏，设置为 true 时，菜单栏会移动到顶部
+      container: false     // 盒模型布局
     }
 }
 ```
@@ -91,13 +106,13 @@ $scope.app = {
 
 > $scope.app.settings
 ```
-//本地储存
+// 本地储存
 $scope.app.settings = $localStorage.settings;
 
-//监听 settings 变化
+// 监听 settings 变化
 $scope.$watch('app.settings', function(){},true)
 ```
-[$scope里的$watch方法](https://www.jianshu.com/p/ed1da723fc04)
+[$scope 里的 $watch 方法](https://www.jianshu.com/p/ed1da723fc04)
 
 #### $scope.langs
 ```
@@ -120,8 +135,8 @@ Angulr 的路由嵌套使用的 . 来进行嵌套
 templateUrl: layout // 这个 layout 就是主页面的左侧栏以及顶栏
 var layout = "static/tpl/app.html";
 -------------------------------------------------Include
-static/tpl/blocks/header.html ------------头
-static/tpl/blocks/aside.html--------------左侧菜单
+static/tpl/blocks/header.html ------------ 头
+static/tpl/blocks/aside.html-------------- 左侧菜单
 ```
 
 ## 3 html 文件
@@ -224,5 +239,6 @@ static/tpl/blocks/aside.html--------------左侧菜单
 │   ├── ui_tree.html
 │   └── ui_widgets.html
 ```
+
 
 
