@@ -47,7 +47,8 @@ angular.module('app', [
         }],
         unauthenticatedRedirector: ['$state', function($state) {
             $state.go('access.signin');
-        }]
+        }],
+        authPrefix: 'Bearer: '
     });
 
     $httpProvider.interceptors.push('jwtInterceptor');
