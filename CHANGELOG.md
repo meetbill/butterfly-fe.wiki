@@ -3,10 +3,20 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
-## 2.2.2 20191120
+
+## 2.2.2 20191204
 > 修改
 
 添加 [angular-jwt](https://github.com/auth0/angular-jwt) 0.1.11
+
+> Fix
+```
+(1) 修改 table_datatable.html （原文件为二进制文件）
+(2) ng-grid 相关
+    修改 src/static/js/config.lazyload.js 设置为加载 ng-grid 源文件
+    修改 src/static/js/controllers/grid.js 的表达式 "{{  }}" 修改为 "__ __"
+    修正 ng-grid 页面无法获取到数据问题
+```
 
 
 ## 2.2.1 20191111
@@ -111,4 +121,5 @@ $.extend( true, DataTable.defaults, {
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
 [PEP-440]: https://www.python.org/dev/peps/pep-0440/
+
 
