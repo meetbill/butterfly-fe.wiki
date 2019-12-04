@@ -18,6 +18,7 @@ AngularJS v1.5.8
 >   * [angular-auth](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
 >   * [ngstorage](https://github.com/meetbill/pine-Angulr/wiki/ngstorage)
 >   * [AngularJS-Toaster 弹出框](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-Toaster)
+>   * [AngularJs-grid(ng-grid 和 ui-grid)](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-grid)
 > * [Pine-Angulr 更新日志](https://github.com/meetbill/pine-Angulr/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/pine-Angulr/wiki/A_start)
