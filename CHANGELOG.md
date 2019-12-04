@@ -14,7 +14,7 @@ Changelog
 (1) 修改 table_datatable.html （原文件为二进制文件）
 (2) ng-grid 相关
     修改 src/static/js/config.lazyload.js 设置为加载 ng-grid 源文件
-    修改 src/static/js/controllers/grid.js 的表达式 "{{  }}" 修改为 "__ __"
+    修改 src/static/vendor/angular/ng-grid/build/ng-grid.js 的表达式 "{{  }}" 修改为 "__ __"
     修正 ng-grid 页面无法获取到数据问题
 ```
 
