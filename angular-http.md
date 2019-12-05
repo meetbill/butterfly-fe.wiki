@@ -42,7 +42,7 @@ $http.get(URL,{
 })
 ```
 > $http.post 请求数据的格式
-```
+```javascript
 $http.post(URL,{
     "id":id
 })
