@@ -2,6 +2,7 @@ Welcome to the pine-Angulr wiki!
 > 版本
 ```
 AngularJS v1.5.8
+Bootstrap v3 (https://github.com/morteza/bootstrap-rtl)
 ```
 
 > * JS 基础
