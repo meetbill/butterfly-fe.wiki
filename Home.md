@@ -2,7 +2,7 @@ Welcome to the pine-Angulr wiki!
 > 版本
 ```
 AngularJS v1.5.8
-Bootstrap v3 (https://github.com/morteza/bootstrap-rtl) -------rtl 是 right-to-left 缩写，也就是右对齐
+反转风格：Bootstrap v3 (https://github.com/morteza/bootstrap-rtl) --rtl 是 right-to-left 缩写，也就是右对齐
 ```
 
 > * JS 基础
