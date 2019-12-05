@@ -6,3 +6,5 @@ ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里�
 
 ## ng-grid
 日常使用时使用 [ng-grid](https://github.com/angular-ui/ng-grid-legacy) 就够了
+
+[测试 ng-grid](http://plnkr.co/edit/YeBqa8d6aD61in6YEiW5?p=preview)
