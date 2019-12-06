@@ -9,6 +9,7 @@
     * [2.2 All columns within columnDefs must have a name or a field.](#22-all-columns-within-columndefs-must-have-a-name-or-a-field)
     * [2.3 ui-grid uses an isolate scope](#23-ui-grid-uses-an-isolate-scope)
     * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
+* [3 ng-grid option](#3-ng-grid-option)
 
 <!-- vim-markdown-toc -->
 
@@ -131,3 +132,9 @@ After:
 ```html
 <div ui-grid="gridOptions" ui-grid-resize-columns ></div>
 ```
+
+## 3 ng-grid option
+
+[ng-grid option](https://blog.csdn.net/lylliu/article/details/44962679)
+
+ng-grid 的 option 包括 Grid Options 和 ColumnDefs Options
