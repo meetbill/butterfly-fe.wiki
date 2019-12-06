@@ -7,6 +7,7 @@ AngularJS v1.5.8
 > * Bootstrap 基础
 >   * [Bootstrap 栅栏布局](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_grid)
 >   * [Bootstrap table](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_table)
+>   * [css 属性](https://www.runoob.com/cssref/css3-pr-word-wrap.html)
 > * JS 基础
 >   * [js](https://github.com/meetbill/pine-Angulr/wiki/js)
 >   * [angularjs](https://github.com/meetbill/pine-Angulr/wiki/angularjs)
