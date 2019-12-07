@@ -15,6 +15,8 @@ AngularJS v1.5.8
 >     * [angular-service](https://github.com/meetbill/pine-Angulr/wiki/angular-service)
 >     * [angular-module](https://github.com/meetbill/pine-Angulr/wiki/angular-module)
 >     * [angular-template](https://github.com/meetbill/pine-Angulr/wiki/angular-template)
+>   * [AngularJS tips]
+>     * [前端输出格式化 json 数据](https://github.com/meetbill/pine-Angulr/wiki/angular-json)
 > * Angulr
 >   * [项目目录结构](https://github.com/meetbill/pine-Angulr/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/pine-Angulr/wiki/A_lang)
