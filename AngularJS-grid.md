@@ -10,6 +10,7 @@
     * [2.3 ui-grid uses an isolate scope](#23-ui-grid-uses-an-isolate-scope)
     * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
 * [3 ng-grid option](#3-ng-grid-option)
+    * [3.1 Grid Options](#31-grid-options)
 
 <!-- vim-markdown-toc -->
 
@@ -121,7 +122,7 @@ $scope.edit = function( entity ) {
 
 > row.entity
 ```
-row.entity 会获取到此行的对象,,,,,添加按钮的时候非常有用的对象
+row.entity 会获取到此行的对象，,,,, 添加按钮的时候非常有用的对象
 ```
 
 ### 2.4 Some features previously included in the base are now plugins.
@@ -138,3 +139,73 @@ After:
 [ng-grid option](https://blog.csdn.net/lylliu/article/details/44962679)
 
 ng-grid 的 option 包括 Grid Options 和 ColumnDefs Options
+
+### 3.1 Grid Options
+
+$scope.gridOptions
+
+> pagingOptions
+```
+{
+    pageSizes        : 页面大小列表
+    pageSize         : 当前选定的页面大小
+    totalServerItems : 总数
+    currentPage      : 当前页
+}
+```
+> filterOptions
+```
+{
+    filterText: '',
+    useExternalFilter: false
+}
+```
+> data
+```
+[]: 在网格中显示的数据。数组中的每个项都映射到要显示的行。
+
+Ps:data: 'myData'
+```
+> enablePaging
+```
+true: 是否启用服务器端分页功能
+
+Ps: 如果设置为 ture ，则会显示分页及切换的按钮
+源码： 
+<div class="ngPagerContainer" style="float: right; margin-top: 10px;" ng-show="enablePaging" ng-class="{'ngNoMultiSelect': !multiSelect}">
+    <div style="float:left; margin-right: 10px;" class="ngRowCountPicker">"
+        <span style="float: left; margin-top: 3px;" class="ngLabel">__i18n.ngPageSizeLabel__</span>
+            <select style="float: left;height: 27px; width: 100px" ng-model="pagingOptions.pageSize" >
+                <option ng-repeat="size in pagingOptions.pageSizes">__size__</option>
+            </select>
+    </div>
+    <div style="float:left; margin-right: 10px; line-height:25px;" class="ngPagerControl" style="float: left; min-width: 135px;">
+        // 跳到第一页
+        <button type="button" class="ngPagerButton" ng-click="pageToFirst()" ng-disabled="cantPageBackward()" title="__i18n.ngPagerFirstTitle__"><div class="ngPagerFirstTriangle"><div class="ngPagerFirstBar"></div></div></button>
+        // 上一页
+        <button type="button" class="ngPagerButton" ng-click="pageBackward()" ng-disabled="cantPageBackward()" title="__i18n.ngPagerPrevTitle__"><div class="ngPagerFirstTriangle ngPagerPrevTriangle"></div></button>
+        <input class="ngPagerCurrent" min="1" max="__currentMaxPages__" type="number" style="width:50px; height: 24px; margin-top: 1px; padding: 0 4px;" ng-model="pagingOptions.currentPage"/>
+        <span class="ngGridMaxPagesNumber" ng-show="maxPages() > 0"> __maxPages()__</span>
+        // 下一页
+        <button type="button" class="ngPagerButton" ng-click="pageForward()" ng-disabled="cantPageForward()" title="__i18n.ngPagerNextTitle__"><div class="ngPagerLastTriangle ngPagerNextTriangle"></div></button>
+        // 最后一页
+        <button type="button" class="ngPagerButton" ng-click="pageToLast()" ng-disabled="cantPageToLast()" title="__i18n.ngPagerLastTitle__"><div class="ngPagerLastTriangle"><div class="ngPagerLastBar"></div></div></button>
+    </div>
+</div>
+```
+> showFooter
+```
+true: 显示或隐藏页脚，默认情况下页脚被禁用
+```
+> rowHeight
+```
+36: 网格行高
+```
+> headerRowHeight
+```
+36: 表头行高
+```
+> enableRowSelection
+```
+false：行选择是否可用，默认为 true;
+```
