@@ -33,23 +33,14 @@ AngularJS v1.5.8
 
 ## 传送门
 
-【AngularJS 核心概念(必读)】
-
-https://docs.angularjs.org/guide/concepts
-
-【最佳实践(目录规范)】
-
-https://scotch.io/tutorials/angularjs-best-practices-directory-structure
-
-【styleguide】
-
-https://github.com/johnpapa/angular-styleguide/blob/master/a1/i18n/zh-CN.md
-
-【UI】
-
-https://material.angularjs.org/#/demo/material.components.slider
-
-http://angular-ui.github.io/bootstrap/#/collapse
+> * [AngularJS 核心概念(必读)](https://docs.angularjs.org/guide/concepts)
+> * [最佳实践(目录规范)](https://scotch.io/tutorials/angularjs-best-practices-directory-structure)
+> * [styleguide](https://github.com/johnpapa/angular-styleguide/blob/master/a1/i18n/zh-CN.md)
+> * UI
+>   * https://material.angularjs.org/#/demo/material.components.slider
+>   * http://angular-ui.github.io/bootstrap/#/collapse
 
 ## 他山之石
-https://github.com/baidu/amis
+### 其他前端框架
+> * [百度前端低代码框架](https://github.com/baidu/amis)
+
