@@ -39,6 +39,8 @@ AngularJS v1.5.8
 > * UI
 >   * https://material.angularjs.org/#/demo/material.components.slider
 >   * http://angular-ui.github.io/bootstrap/#/collapse
+> * github 上其他使用了 Angulr 的项目
+>   * https://github.com/mantiswang/admin/tree/master/src/main/resources/static
 
 ## 他山之石
 ### 其他前端框架
