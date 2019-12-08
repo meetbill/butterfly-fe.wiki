@@ -149,9 +149,12 @@ $scope.gridOptions
 {
     pageSizes        : 页面大小列表
     pageSize         : 当前选定的页面大小
-    totalServerItems : 总数
     currentPage      : 当前页
 }
+```
+> totalServerItems
+```
+num: 总数
 ```
 > filterOptions
 ```
