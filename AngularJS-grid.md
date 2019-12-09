@@ -11,6 +11,9 @@
     * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
 * [3 ng-grid option](#3-ng-grid-option)
     * [3.1 Grid Options](#31-grid-options)
+* [4 tips](#4-tips)
+    * [4.1 使用 ng-class 动态变换样式](#41-使用-ng-class-动态变换样式)
+    * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
 
 <!-- vim-markdown-toc -->
 
@@ -212,3 +215,22 @@ true: 显示或隐藏页脚，默认情况下页脚被禁用
 ```
 false：行选择是否可用，默认为 true;
 ```
+## 4 tips
+
+### 4.1 使用 ng-class 动态变换样式
+
+> demo
+```javascript
+<div ng-class="row.entity[col.field] == 'success' ? 'successClass' : 'errorClass'">{{row.entity[col.field]}}</div>
+```
+
+需要注意的是 `ng-class="'successClass'"` ，value 是需要有单引号的,切记
+
+### 4.2 ng-grid 中按钮设置和 cell 一样宽度
+
+> `width: __col.width__px`
+```
+<button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
+```
+
+
