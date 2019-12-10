@@ -4,6 +4,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [1 ng-grid](#1-ng-grid)
+    * [1.1 开始使用](#11-开始使用)
 * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
     * [2.1 A string value in options.columnDefs is no longer supported.](#21-a-string-value-in-optionscolumndefs-is-no-longer-supported)
     * [2.2 All columns within columnDefs must have a name or a field.](#22-all-columns-within-columndefs-must-have-a-name-or-a-field)
@@ -30,6 +31,30 @@ ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里�
 [测试 ng-grid](http://plnkr.co/edit/YeBqa8d6aD61in6YEiW5?p=preview)
 
 Upgrading from ng-grid 2.0.x to ui-grid 3.0
+
+### 1.1 开始使用
+
+```
+1. <div class="gridStyle" ng-grid="gridOptions"></div>
+gridOptions 就是绑定表格的变量。
+
+2. 可以先给表格设置一个基本的样式，如：
+.gridStyle {
+    border: 1px solid rgb(212,212,212);
+    width: 400px; 
+    height: 300px
+}
+
+3. 在控制器中添加数据：
+$scope.myData = [{name: "Moroni", age: 50},
+                 {name: "Tiancum", age: 43},
+                 {name: "Jacob", age: 27},
+                 {name: "Nephi", age: 29},
+                 {name: "Enos", age: 34}];
+
+4. 在同个控制器下初始化表格：
+$scope.gridOptions = { data: 'myData' };
+```
 
 ## 2 Module name has changed from nggrid to ui.grid
 
@@ -297,4 +322,5 @@ $scope.mycolor = function (stat) {
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
+
 
