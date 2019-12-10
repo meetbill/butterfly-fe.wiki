@@ -1,4 +1,4 @@
-## ng-grid 和 ui-grid
+ ## ng-grid 和 ui-grid
 
 
 <!-- vim-markdown-toc GFM -->
@@ -13,6 +13,9 @@
     * [3.1 Grid Options](#31-grid-options)
 * [4 tips](#4-tips)
     * [4.1 使用 ng-class 动态变换样式](#41-使用-ng-class-动态变换样式)
+        * [ng-class 使用](#ng-class-使用)
+        * [ng-class 推荐姿势](#ng-class-推荐姿势)
+        * [ng-class 入坑指北](#ng-class-入坑指北)
     * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
 
 <!-- vim-markdown-toc -->
@@ -177,7 +180,7 @@ Ps:data: 'myData'
 true: 是否启用服务器端分页功能
 
 Ps: 如果设置为 ture ，则会显示分页及切换的按钮
-源码： 
+源码：
 <div class="ngPagerContainer" style="float: right; margin-top: 10px;" ng-show="enablePaging" ng-class="{'ngNoMultiSelect': !multiSelect}">
     <div style="float:left; margin-right: 10px;" class="ngRowCountPicker">"
         <span style="float: left; margin-top: 3px;" class="ngLabel">__i18n.ngPageSizeLabel__</span>
@@ -219,18 +222,79 @@ false：行选择是否可用，默认为 true;
 
 ### 4.1 使用 ng-class 动态变换样式
 
+#### ng-class 使用
 > demo
 ```javascript
 <div ng-class="row.entity[col.field] == 'success' ? 'successClass' : 'errorClass'">{{row.entity[col.field]}}</div>
 ```
 
-需要注意的是 `ng-class="'successClass'"` ，value 是需要有单引号的,切记
+需要注意的是 `ng-class="'successClass'"` ，value 是需要有单引号的，切记
 
+
+#### ng-class 推荐姿势
+
+> class 名加 `''`
+```
+如果需要控制的 class 名为多个单词，不加引号以 - 拼接会报错，小驼峰命名不会，但如果加引号，使用 - 拼接可小驼峰都没问题。
+
+
+<span ng-class="{redColor: vm.status}">听风是风</span> ------- 正确
+<span ng-class="{'red-color': vm.status}">听风是风</span>----- 正确（推荐）
+<span ng-class="{red-color: vm.status}">听风是风</span>------- 错误
+```
+
+如下是 ng-class 常用的几种方式
+
+> ng-class 三元表达式
+```javascript
+<div ng-class="row.entity[col.field] == 'success' ? 'successClass' : 'errorClass'">{{row.entity[col.field]}}</div>
+```
+
+> ng-class 对象写法
+```javascript
+<select name="" id="" ng-model="vm.status">
+    <option value="color-blue">蓝色</option>
+    <option value="color-red">红色</option>
+</select>
+<span ng-class="{color-blue:'blue',color-red:'red'}[vm.status]">听风是风</span>
+```
+> ng-class 评估表达式
+```
+cellTemplate : '<span class="label" ng-class="{\'label-warning\' : row.entity.status == 1,\'label-info\':row.entity.status == 2,\'label-success\' : row.entity.status == 4,\'label-danger\' : row.entity.status == 5,\'label-primary\' : row.entity.status == 6,}">__html(row.entity.status)__ </span>',
+```
+#### ng-class 入坑指北
+
+> 页面首次加载时时正常，但是搜索条件改变后，未及时变化，修改为评估表达式后正常
+```javascript
+cellTemplate : '<span class="label" ng-class="__mycolor(row.entity.status)__">__html(row.entity.status)__ </span>',
+
+$scope.mycolor = function (stat) {
+    switch (stat) {
+        case '1':
+            return "\'label-warning\'";
+            break;
+        case '2':
+            return "\'label-info\'";
+            break;
+        case '4':
+            return "\'label-success\'";
+            break;
+        case '5':
+            return "\'label-danger\'";
+            break;
+        case '6':
+            return "\'label-primary\'";
+            break;
+        default:
+            return "\'label-default\'";
+            break;
+    }
+}
+```
 ### 4.2 ng-grid 中按钮设置和 cell 一样宽度
 
 > `width: __col.width__px`
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
-
 
