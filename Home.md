@@ -25,7 +25,7 @@ AngularJS v1.5.8
 >   * [angular-auth](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
 >   * [ngstorage](https://github.com/meetbill/pine-Angulr/wiki/ngstorage)
 >   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-Toaster)
->   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-grid)
+>   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-grid)
 >   * [对话框](https://github.com/meetbill/pine-Angulr/wiki/dialog)
 > * [Pine-Angulr 更新日志](https://github.com/meetbill/pine-Angulr/wiki/CHANGELOG)
 > * 牛刀小试
