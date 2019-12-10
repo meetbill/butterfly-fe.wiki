@@ -9,7 +9,7 @@ AngularJS v1.5.8
 >   * [Bootstrap table](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_table)
 >   * [css 属性](https://www.runoob.com/cssref/css3-pr-word-wrap.html)
 > * JS 基础
->   * [js](https://github.com/meetbill/pine-Angulr/wiki/js)
+>   * [js](https://github.com/meetbill/pine-Angulr/wiki/js) ---[菜鸟教程](https://www.runoob.com/js/js-tutorial.html)
 >   * [angularjs](https://github.com/meetbill/pine-Angulr/wiki/angularjs)
 >     * [angular-http](https://github.com/meetbill/pine-Angulr/wiki/angular-http)
 >     * [angular-service](https://github.com/meetbill/pine-Angulr/wiki/angular-service)
