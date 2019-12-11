@@ -45,4 +45,5 @@ AngularJS v1.5.8
 ## 他山之石
 ### 其他前端框架
 > * [百度前端低代码框架](https://github.com/baidu/amis)
+> * [vmware/clarity](https://github.com/vmware/clarity)--------HTML5 + CSS3 + Angular2 合集
 
