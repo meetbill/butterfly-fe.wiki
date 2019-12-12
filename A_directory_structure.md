@@ -155,18 +155,18 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   ├── apps_weather.html
 │   ├── blank.html
 │   ├── blocks
-│   │   ├── aside.html          # 【必须】点击顶部的用户图标时的左侧栏展示
+│   │   ├── aside.html           #【必须】左侧栏，包含[用户，默认隐藏]、[左侧导航]、[左侧底部显示] 三部分
 │   │   ├── aside.music.html
 │   │   ├── aside.right.html
-│   │   ├── header.html         # 【必须】界面顶部
+│   │   ├── header.html          #【必须】界面顶部，顶部导航栏，Logo 在此处配置
 │   │   ├── header.music.html
 │   │   ├── material.aside.html
 │   │   ├── material.header.html
 │   │   ├── material.layout.html
 │   │   ├── material.nav.html
-│   │   ├── nav.html             # 菜单栏
+│   │   ├── nav.html             #【必须】左侧导航栏
 │   │   ├── page_footer.html     # 界面底部展示
-│   │   └── settings.html        # 【必须】布局设置
+│   │   └── settings.html        #【必须】布局设置
 │   ├── docs.html
 │   ├── form_editor.html
 │   ├── form_elements.html
@@ -239,6 +239,4 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   ├── ui_tree.html
 │   └── ui_widgets.html
 ```
-
-
 
