@@ -155,10 +155,10 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   ├── apps_weather.html
 │   ├── blank.html
 │   ├── blocks
-│   │   ├── aside.html          # 点击顶部的用户图标时的左侧栏展示
+│   │   ├── aside.html          # 【必须】点击顶部的用户图标时的左侧栏展示
 │   │   ├── aside.music.html
 │   │   ├── aside.right.html
-│   │   ├── header.html         # 界面顶部
+│   │   ├── header.html         # 【必须】界面顶部
 │   │   ├── header.music.html
 │   │   ├── material.aside.html
 │   │   ├── material.header.html
@@ -166,7 +166,7 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   │   ├── material.nav.html
 │   │   ├── nav.html             # 菜单栏
 │   │   ├── page_footer.html     # 界面底部展示
-│   │   └── settings.html        # 布局设置
+│   │   └── settings.html        # 【必须】布局设置
 │   ├── docs.html
 │   ├── form_editor.html
 │   ├── form_elements.html
