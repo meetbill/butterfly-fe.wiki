@@ -155,7 +155,7 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   ├── apps_weather.html
 │   ├── blank.html
 │   ├── blocks
-│   │   ├── aside.html           #【必须】左侧栏，包含[用户，默认隐藏]、[左侧导航]、[左侧底部显示] 三部分
+│   │   ├── aside.html           #【必须】左侧栏，包含[左侧导航]、[左侧底部显示] 两部分
 │   │   ├── aside.music.html
 │   │   ├── aside.right.html
 │   │   ├── header.html          #【必须】界面顶部，顶部导航栏，Logo 在此处配置
