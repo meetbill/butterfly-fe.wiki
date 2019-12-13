@@ -41,6 +41,7 @@ AngularJS v1.5.8
 >   * http://angular-ui.github.io/bootstrap/#/collapse
 > * github 上其他使用了 Angulr 的项目
 >   * https://github.com/mantiswang/admin/tree/master/src/main/resources/static
+> * [Html 格式化](http://tool.chinaz.com/Tools/jsformat.aspx)
 
 ## 他山之石
 ### 其他前端框架
