@@ -17,6 +17,13 @@ Changelog
     修改 src/static/vendor/angular/ng-grid/build/ng-grid.js 的表达式 "{{  }}" 修改为 "__ __"
     修正 ng-grid 页面无法获取到数据问题
 ```
+> Remove
+```
+screenfull 全屏组件
+-------/src/static/vendor/jquery/screenfull/dist/screenfull.min.js [js lib]
+-------/src/static/js/directives/ui-fullscreen.js [directives]
+```
+[Chrome71 版本使用 screenfull.js 全屏功能时报参数错误](https://www.cnblogs.com/vaynewang/p/10213668.html)
 
 
 ## 2.2.1 20191111
@@ -33,23 +40,23 @@ Changelog
 --------/src/static/vendor/angular/angular-touch/angular-touch.js
 --------/src/static/vendor/angular/angular-material/angular-material.css
 --------/src/static/vendor/angular/angular/angular.js
-* Update angular-ui-select to 0.19.4(原版本 0.8.3)
+* Update angular-ui-select to 0.19.4（原版本 0.8.3)
 * VFix css issue on Chrome53
 * Fix vbox on small screen
 ```
 
-> Pine_angulr(相对于官方 Angulr)
+> Pine_angulr（相对于官方 Angulr)
 ```
-(1)更新 /src/static/vendor 下的 angular、assets，jquery 包为 Angulr 2.2.1 的库
-(2)添加 /src/static/vendor/angular/angular-bootstrap/angular-locale_zh-cn.js 
-//地图相关
-(3)添加 /src/static/vendor/vendor/jquery/bower-jvectormap/jquery-jvectormap-cn-mill-en.js
+(1) 更新 /src/static/vendor 下的 angular、assets，jquery 包为 Angulr 2.2.1 的库
+(2) 添加 /src/static/vendor/angular/angular-bootstrap/angular-locale_zh-cn.js
+// 地图相关
+(3) 添加 /src/static/vendor/vendor/jquery/bower-jvectormap/jquery-jvectormap-cn-mill-en.js
 //JavaScript 日期处理类库
-(4)添加 /src/static/vendor/jquery/moment/moment-use-zhcn.js
-(5)添加 /src/static/vendor/jquery/moment/moment-with-locales.js
-//表格-数据表格
-(6)修改 /src/static/vendor/jquery/plugins/integration/bootstrap/3/dataTables.bootstrap.js
------------原
+(4) 添加 /src/static/vendor/jquery/moment/moment-use-zhcn.js
+(5) 添加 /src/static/vendor/jquery/moment/moment-with-locales.js
+// 表格 - 数据表格
+(6) 修改 /src/static/vendor/jquery/plugins/integration/bootstrap/3/dataTables.bootstrap.js
+----------- 原
 /* Set the defaults for DataTables initialisation */
 $.extend( true, DataTable.defaults, {
 	dom:
@@ -58,7 +65,7 @@ $.extend( true, DataTable.defaults, {
 		"<'row'<'col-sm-6'i><'col-sm-6'p>>",
 	renderer: 'bootstrap'
 } );
------------现
+----------- 现
 /* Set the defaults for DataTables initialisation */
 $.extend( true, DataTable.defaults, {
 	dom:
@@ -72,9 +79,9 @@ $.extend( true, DataTable.defaults, {
 	    "sZeroRecords": "没有匹配结果",
 	    "sInfo": "显示第 _START_ 至 _END_ 项结果，共 _TOTAL_ 项",
 	    "sInfoEmpty": "显示第 0 至 0 项结果，共 0 项",
-	    "sInfoFiltered": "(由 _MAX_ 项结果过滤)",
+	    "sInfoFiltered": "（由 _MAX_ 项结果过滤）",
 	    "sInfoPostFix": "",
-	    "sSearch": "搜索:",
+	    "sSearch": "搜索：",
 	    "sUrl": "",
 	    "sEmptyTable": "表中数据为空",
 	    "sLoadingRecords": "载入中...",
@@ -96,11 +103,11 @@ $.extend( true, DataTable.defaults, {
 
 > 未进行合并的的操作
 ```
-(1)表格-分条表格 的搜索框中的 Search
------------此处可修改 /src/static/vendor/jquery/footable/v3/js/footable.js 中 【placeholder: 'Search'】修改为 【placeholder: '搜索',】 
+(1) 表格 - 分条表格 的搜索框中的 Search
+----------- 此处可修改 /src/static/vendor/jquery/footable/v3/js/footable.js 中 【placeholder: 'Search'】修改为 【placeholder: '搜索',】
 ```
 
-> 删除的文件(相对于 Pine-angulr 2.2.0)
+> 删除的文件（相对于 Pine-angulr 2.2.0)
 ```
 /src/static/vendor/jquery/bower-jvectormap/jquery-jvectormap-1.2.2.css
 /src/static/vendor/jquery/fullcalendar/dist/locale-all.js
@@ -121,5 +128,4 @@ $.extend( true, DataTable.defaults, {
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
 [PEP-440]: https://www.python.org/dev/peps/pep-0440/
-
 
