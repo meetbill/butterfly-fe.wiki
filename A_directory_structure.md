@@ -70,6 +70,9 @@ material.html    # 工匠风格 UI 界面（演示：http://flatfull.com/themes/
 static/js/main.js
 
 #### $scope.app
+
+此处的 $scope.app 是全局变量，AppCtrl 这个控制器是放到了 index.html 中
+
 配置了 app 名称（name）、版本（version）以及颜色（color） 和界面配置（settings）
 
 ```
