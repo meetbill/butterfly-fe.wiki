@@ -14,6 +14,7 @@
     * [2.4 ui-sref 指令](#24-ui-sref-指令)
     * [2.5 ui-sref-active 指令](#25-ui-sref-active-指令)
     * [2.6 ui-view 指令](#26-ui-view-指令)
+* [3 常见错误](#3-常见错误)
 
 <!-- vim-markdown-toc -->
 
@@ -155,3 +156,11 @@ PS: 使用驼峰法来命名一个指令， uiNav, 但在使用它时需要以 -
 ## 2.6 ui-view 指令
 
 当作模板的容器，用来放置子模板
+
+# 3 常见错误
+
+>  Could not resolve 'app.xxxx' from state 'app'
+```
+可以检查下 xxxx 是否在 $stateProvider 上进行配置过
+
+```
