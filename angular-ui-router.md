@@ -11,7 +11,9 @@
         * [抽象 state](#抽象-state)
     * [2.2 $urlRouteProvider](#22-urlrouteprovider)
     * [2.3 $state.go](#23-statego)
-    * [2.4 ui-sref](#24-ui-sref)
+    * [2.4 ui-sref 指令](#24-ui-sref-指令)
+    * [2.5 ui-sref-active 指令](#25-ui-sref-active-指令)
+    * [2.6 ui-view 指令](#26-ui-view-指令)
 
 <!-- vim-markdown-toc -->
 
@@ -121,18 +123,35 @@ $urlRouteProvider.rule(handler)
 ## 2.3 $state.go
 > $state.go(to, [,toParams],[,options])
 ```
-形参to是string类型，必须，使用"^"或"."表示相对路径；
-形参toParams可空，类型是对象；
-形参options可空，类型是对象，字段包括：location为bool类型默认true,inherit为bool类型默认true, relative为对象默认$state.$current,notify为bool类型默认为true, reload为bool类型默认为false
+形参 to 是 string 类型，必须，使用"^"或"."表示相对路径；
+形参 toParams 可空，类型是对象；
+形参 options 可空，类型是对象，字段包括：location 为 bool 类型默认 true,inherit 为 bool 类型默认 true, relative 为对象默认 $state.$current,notify 为 bool 类型默认为 true, reload 为 bool 类型默认为 false
 
 $state.go('photos.detail')
-$state.go('^')到上一级,比如从photo.detail到photo
-$state.go('^.list')到相邻state,比如从photo.detail到photo.list
-$state.go('^.detail.comment')到孙子级state，比如从photo.detail到photo.detial.comment
+$state.go('^') 到上一级，比如从 photo.detail 到 photo
+$state.go('^.list') 到相邻 state, 比如从 photo.detail 到 photo.list
+$state.go('^.detail.comment') 到孙子级 state，比如从 photo.detail 到 photo.detial.comment
 ```
-## 2.4 ui-sref
+## 2.4 ui-sref 指令
 ```
 ui-sref='stateName'
 ui-sref='stateName({param:value, param:value})'
 ```
+## 2.5 ui-sref-active 指令
+指令 ui-serf-active 解决导航的选中状态的切换
 
+```
+<li ui-sref-active="active">
+    <a ui-sref="app.ui.tree">
+        <span>树控件</span></a>
+</li>
+```
+> active
+```
+static/tpl/blocks/aside.html 中使用了 static/js/directives/ui-nav.js 自定义指令
+
+PS: 使用驼峰法来命名一个指令， uiNav, 但在使用它时需要以 - 分割，ui-nav
+```
+## 2.6 ui-view 指令
+
+当作模板的容器，用来放置子模板
