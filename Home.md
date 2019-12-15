@@ -22,7 +22,7 @@ AngularJS v1.5.8
 >   * [语言设置](https://github.com/meetbill/pine-Angulr/wiki/A_lang)
 > * Angulr 组件
 >   * [angular-xeditable](https://github.com/meetbill/pine-Angulr/wiki/angular-xeditable)
->   * [angular-auth](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
+>   * [angular-auth 认证及鉴权](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
 >   * [ngstorage 及持久化信息](https://github.com/meetbill/pine-Angulr/wiki/ngstorage)
 >   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-Toaster)
 >   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-grid)
