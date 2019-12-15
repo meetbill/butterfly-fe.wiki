@@ -6,6 +6,7 @@
         * [1.1.1 使用](#111-使用)
         * [1.1.2 源码解读](#112-源码解读)
 * [2 鉴权](#2-鉴权)
+    * [2.1 个人想的处理方式](#21-个人想的处理方式)
 * [3 他山之石](#3-他山之石)
 
 <!-- vim-markdown-toc -->
@@ -104,6 +105,13 @@ angular.module('app')
 ```
 UI 处理------------> static/tpl/blocks/nav.html 根据角色展示不同的页面
 HTTP 请求处理------> angular-jwt 认证部分
+```
+### 2.1 个人想的处理方式
+> UI 处理
+```
+角色与导航关系存储在前端
+用户认证成功后，后端返回给前端此用户的角色
+前端根据此用户的角色更新 static/tpl/blocks/nav.html
 ```
 ## 3 他山之石
 > https://github.com/userapp-io/userapp-angular
