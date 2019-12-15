@@ -1,22 +1,24 @@
 ## Angular auth
 <!-- vim-markdown-toc GFM -->
 
-* [1 Angular-jwt](#1-angular-jwt)
-    * [1.1 使用](#11-使用)
-    * [1.2 源码解读](#12-源码解读)
-* [2 他山之石](#2-他山之石)
+* [1 认证](#1-认证)
+    * [1.1 Angular-jwt](#11-angular-jwt)
+        * [1.1.1 使用](#111-使用)
+        * [1.1.2 源码解读](#112-源码解读)
+* [2 鉴权](#2-鉴权)
+* [3 他山之石](#3-他山之石)
 
 <!-- vim-markdown-toc -->
-
-## 1 Angular-jwt
+## 1 认证
+### 1.1 Angular-jwt
 
 [angular-jwt](https://github.com/auth0/angular-jwt)
 
-### 1.1 使用
+#### 1.1.1 使用
 
 > (1) 加载 js 文件
 ```
-文件:templates/index.html
+文件：templates/index.html
 
 <!-- jwt -->
 <script src="static/vendor/angular/angularJwt/services/authManager.js"></script>
@@ -28,7 +30,7 @@
 ```
 > (2) 依赖注入
 ```
-文件:static/js/app.js
+文件：static/js/app.js
 
 angular.module('app', [
     '...',
@@ -37,7 +39,7 @@ angular.module('app', [
 ```
 > (3) 使用
 ```
-文件:config.js
+文件：config.js
 
 .config(['$httpProvider','jwtOptionsProvider',function($httpProvider, jwtOptionsProvider) {
     // Please note we're annotating the function so that the $injector works when the file is minified
@@ -54,7 +56,7 @@ angular.module('app', [
     $httpProvider.interceptors.push('jwtInterceptor');
 }])
 
-文件:config.router.js
+文件：config.router.js
 
 angular.module('app')
   .run(
@@ -63,7 +65,7 @@ angular.module('app')
           $rootScope.$state = $state;
           $rootScope.$stateParams = $stateParams;
 
-          //如下为新增内容
+          // 如下为新增内容
           authManager.checkAuthOnRefresh();
           authManager.redirectWhenUnauthenticated()
       }
@@ -71,29 +73,45 @@ angular.module('app')
   )
 ```
 
-### 1.2 源码解读
+#### 1.1.2 源码解读
 
 使用 authManager 管理身份验证状态的
 
 > authmanager
 ```
 {
-    authenticate: authenticate,  
+    authenticate: authenticate,
     unauthenticate: unauthenticate,
     getToken: function(){ return invokeToken(config.tokenGetter); },
     redirect: function() { return invokeRedirector(config.unauthenticatedRedirector); },
-    checkAuthOnRefresh: checkAuthOnRefresh,                      //在页面刷新时获取身份验证状态
-    redirectWhenUnauthenticated: redirectWhenUnauthenticated,    //如果有接口返回 401 ，重定向到登录页面
+    checkAuthOnRefresh: checkAuthOnRefresh,                      // 在页面刷新时获取身份验证状态
+    redirectWhenUnauthenticated: redirectWhenUnauthenticated,    // 如果有接口返回 401 ，重定向到登录页面
     isAuthenticated: isAuthenticated
 }
 ```
+## 2 鉴权
 
-## 2 他山之石
+权限的设计中比较常见的就是 RBAC 基于角色的访问控制，基本思想是，对系统操作的各种权限不是直接授予具体的用户，而是在用户集合与权限集合之间建立一个角色集合。每一种角色对应一组相应的权限。
+
+在 Angular 构建的单页面应用中，要实现这样的架构我们需要额外多做一些事. 从整体项目上来讲，大约有 3 处地方，前端工程师需要进行处理。
+
+```
+(1) UI 处理（根据用户拥有的权限，判断页面上的一些内容是否显示）
+(2) 路由处理（当用户访问一个它没有权限访问的 url 时，跳转到一个错误提示的页面）
+(3) HTTP 请求处理（当我们发送一个数据请求，如果返回的 status 是 401 或者 401, 则通常重定向到一个错误提示的页面）
+```
+> 对应 Angulr
+```
+UI 处理------------> static/tpl/blocks/nav.html 根据角色展示不同的页面
+HTTP 请求处理------> angular-jwt 认证部分
+```
+## 3 他山之石
 > https://github.com/userapp-io/userapp-angular
 
-> https://github.com/auth0-blog/angularjs-jwt-authentication-tutorial 
+> https://github.com/auth0-blog/angularjs-jwt-authentication-tutorial
 ```
 这个 angularjs-jwt-authentication-tutorial 使用的是旧版本的 angular-jwt ，Provider 和 变量等都改过名字，所以仅供参考下
 
 https://github.com/thuslako/Portfolio-/blob/92d017a035363b690120d6a2ebbf45ff6a16116f/public/libs/angular-jwt/README.md
 ```
+
