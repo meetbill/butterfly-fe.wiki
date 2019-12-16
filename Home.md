@@ -47,6 +47,8 @@ AngularJS v1.5.8
 
 ## 他山之石
 ### 其他前端框架
-> * [百度前端低代码框架](https://github.com/baidu/amis)
+> * [百度前端低代码框架 baidu/amis](https://github.com/baidu/amis)
+> * 基于 vue.js 的 [baidu/NoahV](https://github.com/baidu/NoahV)
 > * [vmware/clarity](https://github.com/vmware/clarity)--------HTML5 + CSS3 + Angular2 合集
+
 
