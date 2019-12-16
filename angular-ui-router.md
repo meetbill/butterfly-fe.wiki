@@ -70,7 +70,7 @@ stateConfig 包含的字段：template, templateUrl, templateProvider, controlle
 > * 父页面要给子页面留存放子页面容器，也就是 ui-view , 如下就是 app 父页面将顶部导航栏及左侧导航栏设置完毕，然后子页面在 content 部分填充
 > * 两种方式跳转到指定页面
 >   * 浏览器:浏览器访问 /app/xxx ，会返回 static/tpl/app_dashboard_v1.html 的内容
->   * state.go/ui-sref: 会返回指定 state 的页面，**同时将浏览器中的 URL 更新为对应 state 的 url**
+>   * state.go/ui-sref: 会返回指定 state 的页面，**ui router 会同时将浏览器中的 URL 更新为对应 state 的 url**
 ```
 !-- navbar -->
 <div data-ng-include=" 'static/tpl/blocks/header.html' " class="app-header navbar">
