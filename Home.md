@@ -15,6 +15,7 @@ AngularJS v1.5.8
 >     * [angular-service](https://github.com/meetbill/pine-Angulr/wiki/angular-service)
 >     * [angular-module](https://github.com/meetbill/pine-Angulr/wiki/angular-module)
 >     * [angular-template](https://github.com/meetbill/pine-Angulr/wiki/angular-template)
+>     * [angularJS 时间戳处理](https://github.com/meetbill/pine-Angulr/wiki/angular-time)
 >   * [AngularJS tips]
 >     * [前端输出格式化 json 数据](https://github.com/meetbill/pine-Angulr/wiki/angular-json)
 >     * [动态控制侧边栏菜单](https://github.com/meetbill/pine-Angulr/wiki/angular-menu)
