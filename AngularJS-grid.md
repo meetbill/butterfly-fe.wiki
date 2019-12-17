@@ -12,6 +12,7 @@
     * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
 * [3 ng-grid option](#3-ng-grid-option)
     * [3.1 Grid Options](#31-grid-options)
+    * [3.2 ColumnDefs Options](#32-columndefs-options)
 * [4 tips](#4-tips)
     * [4.1 使用 ng-class 动态变换样式](#41-使用-ng-class-动态变换样式)
         * [ng-class 使用](#ng-class-使用)
@@ -243,6 +244,33 @@ true: 显示或隐藏页脚，默认情况下页脚被禁用
 ```
 false：行选择是否可用，默认为 true;
 ```
+### 3.2 ColumnDefs Options
+
+```
+self.orig = fromCol;
+self.width = fromCol.width;-------------------------# 表格宽度，int (42), string px('42px'),percentage string ('42%')
+self.groupIndex = fromCol.groupIndex;
+self.isGroupedBy = fromCol.isGroupedBy;
+self.displayName = fromCol.displayName;-------------# 显示名称
+self.index = fromCol.index;
+self.isAggCol = fromCol.isAggCol;
+self.cellClass = fromCol.cellClass;-----------------# 为列单元格追加 css 类
+self.cellFilter = fromCol.cellFilter;
+self.field = fromCol.field;-------------------------# 数据模型的属性
+self.aggLabelFilter = fromCol.aggLabelFilter;
+self.visible = fromCol.visible;
+self.sortable = fromCol.sortable;
+self.resizable = fromCol.resizable;-----------------# 列是否可调整大小
+self.pinnable = fromCol.pinnable;-------------------# 是否可以将列固定到左侧
+self.pinned = fromCol.pinned;
+self.originalIndex = fromCol.originalIndex;
+self.sortDirection = fromCol.sortDirection;
+self.sortingAlgorithm = fromCol.sortingAlgorithm;
+self.headerClass = fromCol.headerClass; ------------# 为列标题追加一个 css 类
+self.headerCellTemplate = fromCol.headerCellTemplate;
+self.cellTemplate = fromCol.cellTemplate;
+self.cellEditTemplate = fromCol.cellEditTemplate;
+```
 ## 4 tips
 
 ### 4.1 使用 ng-class 动态变换样式
@@ -322,5 +350,6 @@ $scope.mycolor = function (stat) {
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
+
 
 
