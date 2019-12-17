@@ -4,6 +4,21 @@ Changelog
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
 
+## 2.2.3 20191217
+
+[commit](https://github.com/meetbill/pine-Angulr/commit/47c32d13275a29e19d968799ead285894c713e73)
+
+> Fixed
+```
+UI-Grid 调整列大小正常使用时：
+js:angular.module('yourApp', ['ui.grid', 'ui.grid.resizeColumns']);
+html:<div ui-grid="gridOptions" class="grid" ui-grid-resize-columns></div>
+js:enableColumnResizing: false  // 通过控制此项打开和关闭列调整功能
+```
+> Added
+```
+增加 nav 前端 UI 与 JS 分离
+```
 ## 2.2.2 20191204
 > 修改
 
@@ -128,4 +143,5 @@ $.extend( true, DataTable.defaults, {
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
 [PEP-440]: https://www.python.org/dev/peps/pep-0440/
+
 
