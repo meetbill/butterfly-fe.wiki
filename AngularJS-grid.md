@@ -30,7 +30,7 @@ ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里�
 
 日常使用时使用 [ng-grid](https://github.com/angular-ui/ng-grid-legacy) 就够了
 
-不过 ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 ui-grid
+不过 ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 [ui-grid](https://github.com/angular-ui/ui-grid)
 
 ## 1 ng-grid
 
