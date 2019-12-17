@@ -3,6 +3,7 @@
 
 <!-- vim-markdown-toc GFM -->
 
+* [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
 * [1 ng-grid](#1-ng-grid)
     * [1.1 开始使用](#11-开始使用)
 * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
@@ -21,13 +22,17 @@
     * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
 
 <!-- vim-markdown-toc -->
+## 0 ng-grid 与 ui-grid 选择
 
 [ng-grid 和 ui-grid 区别](https://www.weiyeying.com/ask/4591192)
 
 ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里面封装了很多指令，实现表格换行、拖拽等更高级的表格功能
 
-## 1 ng-grid
 日常使用时使用 [ng-grid](https://github.com/angular-ui/ng-grid-legacy) 就够了
+
+不过 ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 ui-grid
+
+## 1 ng-grid
 
 [测试 ng-grid](http://plnkr.co/edit/YeBqa8d6aD61in6YEiW5?p=preview)
 
@@ -350,6 +355,3 @@ $scope.mycolor = function (stat) {
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
-
-
-
