@@ -1,6 +1,4 @@
 # angular ui router （嵌套路由）
-
-
 <!-- vim-markdown-toc GFM -->
 
 * [1 使用 ui router](#1-使用-ui-router)
@@ -14,7 +12,10 @@
     * [2.4 ui-sref 指令](#24-ui-sref-指令)
     * [2.5 ui-sref-active 指令](#25-ui-sref-active-指令)
     * [2.6 ui-view 指令](#26-ui-view-指令)
-* [3 常见错误](#3-常见错误)
+* [3 惰性加载](#3-惰性加载)
+    * [3.1 将 ocLazyLoad module 添加到你的应用中](#31-将-oclazyload-module-添加到你的应用中)
+    * [3.1 配置 ocLazyLoad](#31-配置-oclazyload)
+* [4 常见错误](#4-常见错误)
 
 <!-- vim-markdown-toc -->
 
@@ -69,7 +70,7 @@ stateConfig 包含的字段：template, templateUrl, templateProvider, controlle
 > * 通过 app.dashboard-v1 来标识 /xxx 是 /app 的子页面，即浏览器是访问 /app/xxx
 > * 父页面要给子页面留存放子页面容器，也就是 ui-view , 如下就是 app 父页面将顶部导航栏及左侧导航栏设置完毕，然后子页面在 content 部分填充
 > * 两种方式跳转到指定页面
->   * 浏览器:浏览器访问 /app/xxx ，会返回 static/tpl/app_dashboard_v1.html 的内容
+>   * 浏览器：浏览器访问 /app/xxx ，会返回 static/tpl/app_dashboard_v1.html 的内容
 >   * state.go/ui-sref: 会返回指定 state 的页面，**ui router 会同时将浏览器中的 URL 更新为对应 state 的 url**
 ```
 !-- navbar -->
@@ -160,10 +161,45 @@ PS: 使用驼峰法来命名一个指令， uiNav, 但在使用它时需要以 -
 
 当作模板的容器，用来放置子模板
 
-# 3 常见错误
+# 3 惰性加载
+
+[$ocLazyLoad](https://oclazyload.readme.io/docs/getting-started)
+
+## 3.1 将 ocLazyLoad module 添加到你的应用中
+
+> static/js/app.js
+```
+angular.module('myApp',['oc.lazyLoad']);
+```
+
+## 3.1 配置 ocLazyLoad
+
+> static/js/config.lazyload.js
+```
+.config(['$ocLazyLoadProvider', function($ocLazyLoadProvider){
+    $ocLazyLoadProvider.config({
+        debug: true,
+        events: true,
+        modules: [
+            {
+                name: 'TestModule',
+                files: ['test.js']
+            }
+        ]
+    })
+}])
+```
+> * debug: 用来开启 debug 模式。布尔值，默认是 false。当开启 debug 模式时，$ocLazyLoad 会打印出所有的错误到 console 控制台上。
+> * events：当你动态加载了 module 的时候，$ocLazyLoad 会广播相应的事件。布尔值，默认为 false。
+> * modules：用于定义你需要动态加载的模块。定义每个模块的名字需要唯一。
+>   * modules 必须要用数组的形式，其中 files 也必须以数组的形式存在，哪怕只需要加载一个文件
+
+
+# 4 常见错误
 
 >  Could not resolve 'app.xxxx' from state 'app'
 ```
 可以检查下 xxxx 是否在 $stateProvider 上进行配置过
 
 ```
+
