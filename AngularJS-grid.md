@@ -6,6 +6,7 @@
 * [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
 * [1 ng-grid](#1-ng-grid)
     * [1.1 开始使用](#11-开始使用)
+    * [1.2 监听部分变量](#12-监听部分变量)
 * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
     * [2.1 A string value in options.columnDefs is no longer supported.](#21-a-string-value-in-optionscolumndefs-is-no-longer-supported)
     * [2.2 All columns within columnDefs must have a name or a field.](#22-all-columns-within-columndefs-must-have-a-name-or-a-field)
@@ -60,6 +61,25 @@ $scope.myData = [{name: "Moroni", age: 50},
 
 4. 在同个控制器下初始化表格：
 $scope.gridOptions = { data: 'myData' };
+```
+### 1.2 监听部分变量
+
+totalServerItems: 'totalServerItems',
+
+```
+if (typeof options.totalServerItems === "string") {
+    $scope.$on('$destroy', $scope.$parent.$watch(options.totalServerItems, function (newTotal, oldTotal) {
+        if (!angular.isDefined(newTotal)) {
+            $scope.totalServerItems = 0;
+        }
+        else {
+            $scope.totalServerItems = newTotal;
+        }
+    }));
+}
+else {
+    $scope.totalServerItems = 0;
+}
 ```
 
 ## 2 Module name has changed from nggrid to ui.grid
@@ -355,3 +375,4 @@ $scope.mycolor = function (stat) {
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
+ 
