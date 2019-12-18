@@ -21,6 +21,7 @@
         * [ng-class 推荐姿势](#ng-class-推荐姿势)
         * [ng-class 入坑指北](#ng-class-入坑指北)
     * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
+    * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
 * [5 ui-grid 使用](#5-ui-grid-使用)
 
 <!-- vim-markdown-toc -->
@@ -376,6 +377,12 @@ $scope.mycolor = function (stat) {
 ```
 <button class="btn btn-success" style="width: __col.width__px" ng-click="open(row.entity.id)">详情</button>
 ```
+### 4.3 自定义模板内容如何居中
+```
+cellTemplate:'<div class="ui-grid-cell-contents" > __row.entity.create_time | date:"yyyy-MM-dd hh:mm:ss"__</div>',
+```
+
+参考：https://github.com/relaxtudio/ng-amproj/blob/f50360e43c561dc3383c4979a6a256c279bf2425/adm/js/controller/simctrl.js
  
 ## 5 ui-grid 使用
 ```
@@ -651,3 +658,4 @@ function($scope, i18nService) {
     getPage(1, $scope.gridOptions.paginationPageSize);
 });
 ```
+
