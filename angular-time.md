@@ -8,7 +8,7 @@ var dateAsString = $filter('date')(item_date, "yyyy-MM-dd hh:mm:ss");
 ```javascript
 {{item_date | date:'yyyy-MM-dd hh:mm:ss'}} 
 ```
-### 2.1 ng-grid 中输出日期
+### 2.1 ui-grid 中输出日期
 ```
-cellTemplate : '<span>__row.entity.create_time | date:"yyyy-MM-dd hh:mm:ss"__ </span>',
+cellTemplate:'<div class="ui-grid-cell-contents" > __row.entity.create_time | date:"yyyy-MM-dd hh:mm:ss"__</div>',
 ```
