@@ -422,9 +422,9 @@ function($scope, i18nService) {
         //grid垂直滚动条是否显示, 0-不显示  1-显示
         //-------- 分页属性 ----------------
         enablePagination: true,
-        //是否分页，默认为true
+        //是否分页，默认为true，设置为 false 时，即使显示分页按钮也无效果
         enablePaginationControls: true,
-        //使用默认的底部分页
+        //使用默认的底部分页，设置为 false 时，底部分页按钮消失
         paginationPageSizes: [10, 15, 20],
         //每页显示个数可选项
         paginationCurrentPage: 1,
