@@ -4,6 +4,14 @@ Welcome to the pine-Angulr wiki!
 AngularJS v1.5.8
 反转风格：Bootstrap v3 (https://github.com/morteza/bootstrap-rtl) --rtl 是 right-to-left 缩写，也就是右对齐
 ```
+> AngularJS 与 jQuery 区别
+```
+在 web 应用开发模式上有着完全不同的思路：
+
+jQuery： 通过显示操作浏览器中的 DOM 来创建应用程序（适合回合式应用）
+AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
+```
+
 > * Bootstrap 基础
 >   * [Bootstrap 栅栏布局](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_grid)
 >   * [Bootstrap table](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_table)
