@@ -22,6 +22,7 @@
         * [ng-class 入坑指北](#ng-class-入坑指北)
     * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
     * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
+    * [4.4 条件单元模板](#44-条件单元模板)
 * [5 ui-grid 使用](#5-ui-grid-使用)
 
 <!-- vim-markdown-toc -->
@@ -383,7 +384,17 @@ cellTemplate:'<div class="ui-grid-cell-contents" > __row.entity.create_time | da
 ```
 
 参考：https://github.com/relaxtudio/ng-amproj/blob/f50360e43c561dc3383c4979a6a256c279bf2425/adm/js/controller/simctrl.js
- 
+
+### 4.4 条件单元模板
+
+```
+cellTemplate : '<span class="label" ng-class="{\'label-warning\' : row.entity.status == 1,\'label-info\':row.entity.status == 2,\'label-success\' : row.entity.status == 4,\'label-danger\' : row.entity.status == 5,\'label-primary\' : row.entity.status == 6,}">__grid.appScope.html(row.entity.status)__ </span>',
+```
+
+更新成 ui.grid 后，cellTemplate 使用变量函数时，需要加 `grid.appScope.`，如果方法和 grid 不在同一个 controller 中时，可以不加
+
+参考：[ui-grid angularjs 中的条件单元模板](https://answer-id.com/59810609)
+
 ## 5 ui-grid 使用
 ```
 var app = angular.module('myApp', ['ui.grid', 'ui.grid.selection', 'ui.grid.edit', 'ui.grid.exporter', 'ui.grid.pagination', 'ui.grid.resizeColumns', 'ui.grid.autoResize']);
@@ -416,61 +427,61 @@ function($scope, i18nService) {
         }],
 
         enableSorting: true,
-        //是否排序
+        // 是否排序
         useExternalSorting: false,
-        //是否使用自定义排序规则
+        // 是否使用自定义排序规则
         enableGridMenu: true,
-        //是否显示grid 菜单
+        // 是否显示 grid 菜单
         showGridFooter: true,
-        //是否显示grid footer
+        // 是否显示 grid footer
         enableHorizontalScrollbar: 1,
-        //grid水平滚动条是否显示, 0-不显示  1-显示
+        //grid 水平滚动条是否显示，0- 不显示  1- 显示
         enableVerticalScrollbar: 0,
-        //grid垂直滚动条是否显示, 0-不显示  1-显示
+        //grid 垂直滚动条是否显示，0- 不显示  1- 显示
         //-------- 分页属性 ----------------
         enablePagination: true,
-        //是否分页，默认为true，设置为 false 时，即使显示分页按钮也无效果
+        // 是否分页，默认为 true，设置为 false 时，即使显示分页按钮也无效果
         enablePaginationControls: true,
-        //使用默认的底部分页，设置为 false 时，底部分页按钮消失
+        // 使用默认的底部分页，设置为 false 时，底部分页按钮消失
         paginationPageSizes: [10, 15, 20],
-        //每页显示个数可选项
+        // 每页显示个数可选项
         paginationCurrentPage: 1,
-        //当前页码
+        // 当前页码
         paginationPageSize: 10,
-        //每页显示个数
-        //paginationTemplate:"<div></div>", //自定义底部分页代码
+        // 每页显示个数
+        //paginationTemplate:"<div></div>", // 自定义底部分页代码
         totalItems: 0,
         // 总数量
         useExternalPagination: true,
-        //是否使用分页按钮
+        // 是否使用分页按钮
 
         //----------- 选中 ----------------------
         enableFooterTotalSelected: true,
-        // 是否显示选中的总数，默认为true, 如果显示，showGridFooter 必须为true
+        // 是否显示选中的总数，默认为 true, 如果显示，showGridFooter 必须为 true
         enableFullRowSelection: true,
-        //是否点击行任意位置后选中,默认为false,当为true时，checkbox可以显示但是不可选中
+        // 是否点击行任意位置后选中，默认为 false, 当为 true 时，checkbox 可以显示但是不可选中
         enableRowHeaderSelection: true,
-        //是否显示选中checkbox框 ,默认为true
+        // 是否显示选中 checkbox 框 , 默认为 true
         enableRowSelection: true,
-        // 行选择是否可用，默认为true;
+        // 行选择是否可用，默认为 true;
         enableSelectAll: true,
-        // 选择所有checkbox是否可用，默认为true;
+        // 选择所有 checkbox 是否可用，默认为 true;
         enableSelectionBatchEvent: true,
-        //默认true
+        // 默认 true
         isRowSelectable: function(row) { //GridRow
             if (row.entity.age > 45) {
                 row.grid.api.selection.selectRow(row.entity); // 选中行
             }
         },
         modifierKeysToMultiSelect: false,
-        //默认false,为true时只能 按ctrl或shift键进行多选, multiSelect 必须为true;
+        // 默认 false, 为 true 时只能 按 ctrl 或 shift 键进行多选，multiSelect 必须为 true;
         multiSelect: true,
-        // 是否可以选择多个,默认为true;
+        // 是否可以选择多个，默认为 true;
         noUnselect: false,
-        //默认false,选中后是否可以取消选中
+        // 默认 false, 选中后是否可以取消选中
         selectionRowHeaderWidth: 30,
-        //默认30 ，设置选择列的宽度；
-        //--------------导出----------------------------------
+        // 默认 30 ，设置选择列的宽度；
+        //-------------- 导出 ----------------------------------
         exporterAllDataFn: function() {
             return getPage(1, $scope.gridOptions.totalItems);
         },
@@ -521,7 +532,7 @@ function($scope, i18nService) {
         },
         exporterPdfMaxGridWidth: 720,
         exporterPdfOrientation: 'landscape',
-        //  'landscape' 或 'portrait' pdf横向或纵向
+        //  'landscape' 或 'portrait' pdf 横向或纵向
         exporterPdfPageSize: 'A4',
         // 'A4' or 'LETTER'
         exporterPdfTableHeaderStyle: {
@@ -539,14 +550,14 @@ function($scope, i18nService) {
         //---------------api---------------------
         onRegisterApi: function(gridApi) {
             $scope.gridApi = gridApi;
-            //分页按钮事件
+            // 分页按钮事件
             gridApi.pagination.on.paginationChanged($scope,
             function(newPage, pageSize) {
                 if (getPage) {
                     getPage(newPage, pageSize);
                 }
             });
-            //行选中事件
+            // 行选中事件
             $scope.gridApi.selection.on.rowSelectionChanged($scope,
             function(row, event) {
                 if (row) {
@@ -560,7 +571,7 @@ function($scope, i18nService) {
         var firstRow = (curPage - 1) * pageSize;
         $scope.gridOptions.totalItems = mydefalutData.length;
         $scope.gridOptions.data = mydefalutData.slice(firstRow, firstRow + pageSize);
-        //或者像下面这种写法
+        // 或者像下面这种写法
         //$scope.myData = mydefalutData.slice(firstRow, firstRow + pageSize);
     };
 
@@ -658,4 +669,5 @@ function($scope, i18nService) {
     getPage(1, $scope.gridOptions.paginationPageSize);
 });
 ```
+
 
