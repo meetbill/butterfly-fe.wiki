@@ -13,34 +13,34 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ```
 
 > * Bootstrap 基础
->   * [Bootstrap 栅栏布局](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_grid)
->   * [Bootstrap table](https://github.com/meetbill/pine-Angulr/wiki/bootstrap_table)
+>   * [Bootstrap 栅栏布局](https://github.com/meetbill/butterfly-fe/wiki/bootstrap_grid)
+>   * [Bootstrap table](https://github.com/meetbill/butterfly-fe/wiki/bootstrap_table)
 >   * [css 属性](https://www.runoob.com/cssref/css3-pr-word-wrap.html)
 > * JS 基础
->   * [js](https://github.com/meetbill/pine-Angulr/wiki/js) ---[菜鸟教程](https://www.runoob.com/js/js-tutorial.html)
->   * [angularjs](https://github.com/meetbill/pine-Angulr/wiki/angularjs)
->     * [angular-http](https://github.com/meetbill/pine-Angulr/wiki/angular-http)
->     * [angular-service](https://github.com/meetbill/pine-Angulr/wiki/angular-service)
->     * [angular-module](https://github.com/meetbill/pine-Angulr/wiki/angular-module)
->     * [angular-template](https://github.com/meetbill/pine-Angulr/wiki/angular-template)
->     * [angularJS 时间戳处理](https://github.com/meetbill/pine-Angulr/wiki/angular-time)
+>   * [js](https://github.com/meetbill/butterfly-fe/wiki/js) ---[菜鸟教程](https://www.runoob.com/js/js-tutorial.html)
+>   * [angularjs](https://github.com/meetbill/butterfly-fe/wiki/angularjs)
+>     * [angular-http](https://github.com/meetbill/butterfly-fe/wiki/angular-http)
+>     * [angular-service](https://github.com/meetbill/butterfly-fe/wiki/angular-service)
+>     * [angular-module](https://github.com/meetbill/butterfly-fe/wiki/angular-module)
+>     * [angular-template](https://github.com/meetbill/butterfly-fe/wiki/angular-template)
+>     * [angularJS 时间戳处理](https://github.com/meetbill/butterfly-fe/wiki/angular-time)
 >   * [AngularJS tips]
->     * [前端输出格式化 json 数据](https://github.com/meetbill/pine-Angulr/wiki/angular-json)
->     * [动态控制侧边栏菜单](https://github.com/meetbill/pine-Angulr/wiki/angular-menu)
+>     * [前端输出格式化 json 数据](https://github.com/meetbill/butterfly-fe/wiki/angular-json)
+>     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
 > * Angulr
->   * [项目目录结构](https://github.com/meetbill/pine-Angulr/wiki/A_directory_structure)
->   * [语言设置](https://github.com/meetbill/pine-Angulr/wiki/A_lang)
+>   * [项目目录结构](https://github.com/meetbill/butterfly-fe/wiki/A_directory_structure)
+>   * [语言设置](https://github.com/meetbill/butterfly-fe/wiki/A_lang)
 > * Angulr 组件
->   * [angular-ui-router 及惰性加载](https://github.com/meetbill/pine-Angulr/wiki/angular-ui-router)
->   * [angular-xeditable](https://github.com/meetbill/pine-Angulr/wiki/angular-xeditable)
->   * [angular-auth 认证及鉴权](https://github.com/meetbill/pine-Angulr/wiki/angular-auth)
->   * [ngstorage 及持久化信息](https://github.com/meetbill/pine-Angulr/wiki/ngstorage)
->   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-Toaster)
->   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/pine-Angulr/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
->   * [对话框](https://github.com/meetbill/pine-Angulr/wiki/dialog)
-> * [Pine-Angulr 更新日志](https://github.com/meetbill/pine-Angulr/wiki/CHANGELOG)
+>   * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
+>   * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
+>   * [angular-auth 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
+>   * [ngstorage 及持久化信息](https://github.com/meetbill/butterfly-fe/wiki/ngstorage)
+>   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
+>   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
+>   * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
+> * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
 > * 牛刀小试
->   * [操作步骤](https://github.com/meetbill/pine-Angulr/wiki/A_start)
+>   * [操作步骤](https://github.com/meetbill/butterfly-fe/wiki/A_start)
 
 ## 传送门
 
@@ -59,5 +59,6 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * [百度前端低代码框架 baidu/amis](https://github.com/baidu/amis)
 > * 基于 vue.js 的 [baidu/NoahV](https://github.com/baidu/NoahV)
 > * [vmware/clarity](https://github.com/vmware/clarity)--------HTML5 + CSS3 + Angular2 合集
+
 
 
