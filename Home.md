@@ -34,6 +34,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
 >   * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
 >   * [angular-auth 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
+>   * [angular-cookies](https://github.com/meetbill/butterfly-fe/wiki/angular-cookies)
 >   * [ngstorage 及持久化信息](https://github.com/meetbill/butterfly-fe/wiki/ngstorage)
 >   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
 >   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
