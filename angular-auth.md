@@ -17,7 +17,7 @@
 
 #### 1.1.1 使用
 
-> (1) 加载 js 文件
+> (1) 加载 js 文件，默认已加载
 ```
 文件：templates/index.html
 
@@ -29,7 +29,7 @@
 <script src="static/vendor/angular/angularJwt/services/urlUtils.js"></script>
 <script src="static/vendor/angular/angularJwt/angularJwt.js"></script>
 ```
-> (2) 依赖注入
+> (2) 依赖注入，默认已注入
 ```
 文件：static/js/app.js
 
@@ -38,7 +38,8 @@ angular.module('app', [
     'angular-jwt'
 ]);
 ```
-> (3) 使用
+> (3) 使用，默认未打开
+:kissing_heart: -----------操作的话，主要看这哈
 ```
 文件：config.js
 
