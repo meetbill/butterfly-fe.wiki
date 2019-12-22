@@ -4,10 +4,12 @@
 * [1 认证](#1-认证)
     * [1.1 Angular-jwt](#11-angular-jwt)
         * [1.1.1 使用](#111-使用)
-        * [1.1.2 源码解读](#112-源码解读)
-* [2 鉴权](#2-鉴权)
-    * [2.1 个人想的处理方式](#21-个人想的处理方式)
-* [3 他山之石](#3-他山之石)
+* [2 源码解读](#2-源码解读)
+    * [2.1 authManager](#21-authmanager)
+    * [2.2 发布、订阅](#22-发布订阅)
+* [3 鉴权](#3-鉴权)
+    * [3.1 个人想的处理方式](#31-个人想的处理方式)
+* [4 他山之石](#4-他山之石)
 
 <!-- vim-markdown-toc -->
 ## 1 认证
@@ -75,8 +77,9 @@ angular.module('app')
   )
 ```
 
-#### 1.1.2 源码解读
+## 2 源码解读
 
+### 2.1 authManager
 使用 authManager 管理身份验证状态的
 
 > authmanager
@@ -91,7 +94,51 @@ angular.module('app')
     isAuthenticated: isAuthenticated
 }
 ```
-## 2 鉴权
+### 2.2 发布、订阅
+> 发布-----注册拦截器 angularJwt/services/interceptor.js
+```javascript
+angular.module('angular-jwt.interceptor', [])
+.provider('jwtInterceptor', function() {
+    return {
+        request: function(config) {
+            // do something on request success
+            //此处将所有请求添加了 jwt header
+        },
+        requestError: function(rejection) {
+            // do something on request error
+        },
+        response: function(response) {
+            // do something on response success
+        },
+        responseError: function(rejection) {
+            // do something on response error ,这的 $broadcast 就是进行发布事件
+            // 例子：$scope.$broadcast('EVENT_NAME', 'Data to send');
+            if (response !== undefined && response.status === 401) {
+                $rootScope.$broadcast('unauthenticated', response);
+              }
+              return $q.reject(response);
+        }
+    };
+```
+> 订阅之开启：config.router.js
+```javascript
+angular.module('app')
+  .run(
+    [          '$rootScope', '$state', '$stateParams', 'authManager',
+      function ($rootScope,   $state,   $stateParams,  authManager) {
+          $rootScope.$state = $state;
+          $rootScope.$stateParams = $stateParams;
+
+          // 如下为新增内容
+          // 检查是否 jwt token 是否已过期
+          authManager.checkAuthOnRefresh();
+          // 监听 'unauthenticated' ，然后决定是否进行跳转等操作
+          authManager.redirectWhenUnauthenticated()
+      }
+    ]
+  )
+```
+## 3 鉴权
 
 权限的设计中比较常见的就是 RBAC 基于角色的访问控制，基本思想是，对系统操作的各种权限不是直接授予具体的用户，而是在用户集合与权限集合之间建立一个角色集合。每一种角色对应一组相应的权限。
 
@@ -107,14 +154,14 @@ angular.module('app')
 UI 处理------------> static/tpl/blocks/nav.html 根据角色展示不同的页面
 HTTP 请求处理------> angular-jwt 认证部分
 ```
-### 2.1 个人想的处理方式
+### 3.1 个人想的处理方式
 > UI 处理
 ```
 角色与导航关系存储在前端
 用户认证成功后，后端返回给前端此用户的角色
 前端根据此用户的角色更新 static/tpl/blocks/nav.html
 ```
-## 3 他山之石
+## 4 他山之石
 > https://github.com/userapp-io/userapp-angular
 
 > https://github.com/auth0-blog/angularjs-jwt-authentication-tutorial
@@ -123,4 +170,5 @@ HTTP 请求处理------> angular-jwt 认证部分
 
 https://github.com/thuslako/Portfolio-/blob/92d017a035363b690120d6a2ebbf45ff6a16116f/public/libs/angular-jwt/README.md
 ```
+
 
