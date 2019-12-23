@@ -33,7 +33,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * Angulr 组件
 >   * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
 >   * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
->   * [angular-auth 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
+>   * [angularJwt 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
 >   * [angular-cookies](https://github.com/meetbill/butterfly-fe/wiki/angular-cookies)
 >   * [ngstorage 及持久化信息](https://github.com/meetbill/butterfly-fe/wiki/ngstorage)
 >   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
