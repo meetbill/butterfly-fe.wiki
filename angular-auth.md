@@ -93,7 +93,7 @@ angular.module('app')
     redirect: function() { return invokeRedirector(config.unauthenticatedRedirector); }, // 重定向位置
     checkAuthOnRefresh: checkAuthOnRefresh,                      // 在页面刷新时获取身份验证状态
     redirectWhenUnauthenticated: redirectWhenUnauthenticated,    // 如果有接口返回 401 ，重定向到登录页面
-    isAuthenticated: isAuthenticated
+    isAuthenticated: isAuthenticated                             // 获取 $rootScope.isAuthenticated 状态
 }
 ```
 ### 2.2 发布、订阅
