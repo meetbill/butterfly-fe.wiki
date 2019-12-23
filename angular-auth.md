@@ -3,7 +3,8 @@
 
 * [1 认证](#1-认证)
     * [1.1 Angular-jwt](#11-angular-jwt)
-        * [1.1.1 使用](#111-使用)
+        * [1.1.1 加载 js 及注入模块](#111-加载-js-及注入模块)
+        * [1.1.2 使用（默认未打开）](#112-使用默认未打开)
 * [2 源码解读](#2-源码解读)
     * [2.1 authManager](#21-authmanager)
     * [2.2 发布、订阅](#22-发布订阅)
@@ -19,7 +20,7 @@
 
 [angular-jwt](https://github.com/auth0/angular-jwt)
 
-#### 1.1.1 使用
+#### 1.1.1 加载 js 及注入模块
 
 > (1) 加载 js 文件，默认已加载
 ```
@@ -42,28 +43,40 @@ angular.module('app', [
     'angular-jwt'
 ]);
 ```
-> (3) 使用，默认未打开
-:kissing_heart: ----------- 操作的话，主要看这哈
-```
-文件：config.js
 
+#### 1.1.2 使用（默认未打开）
+
+使用此模块，需要知道如何在本地获取 token，登录失败时如何操作，获取 token 中的信息
+
+> 文件：config.js----初始化配置
+```javascript
 .config(['$httpProvider','jwtOptionsProvider',function($httpProvider, jwtOptionsProvider) {
     // Please note we're annotating the function so that the $injector works when the file is minified
     jwtOptionsProvider.config({
+        // 配置如何在本地获取 token
+        //------------------------------------------------------ 从本地 $localStorage 获取
         tokenGetter: ['$localStorage',function($localStorage) {
             return $localStorage.jwt;
         }],
+        //------------------------------------------------------ 从 cookie 中获取
+        tokenGetter: ['$cookies',function($cookies) {
+            return  $cookies.get("butterfly_token");
+        }],
+        // 认证失败时，则进行跳转到 "access.signin"
         unauthenticatedRedirector: ['$state', function($state) {
             $state.go('access.signin');
         }],
+        // 发送请求时携带的 token 前缀
         authPrefix: 'Bearer: '
     });
 
     $httpProvider.interceptors.push('jwtInterceptor');
 }])
 
-文件：config.router.js
+```
 
+> 文件：config.router.js
+```
 angular.module('app')
   .run(
     [          '$rootScope', '$state', '$stateParams', 'authManager',
@@ -72,11 +85,25 @@ angular.module('app')
           $rootScope.$stateParams = $stateParams;
 
           // 如下为新增内容
+          // 切换路由时等都会进行校验 token
           authManager.checkAuthOnRefresh();
+          // 认证失败时，进行跳转到普通登录页面
           authManager.redirectWhenUnauthenticated()
+          // 认证失败时，进行跳转到单点登录特定页面（需要跳转的页面由 401 页面中返回）
+          authManager.redirectWhenUnauthenticatedSSO()
       }
     ]
   )
+```
+> 获取 username
+```
+在 static/vendor/angular/angularJwt/services/authManager.js 中设置了当路由刷新时进行重新校验 token，同时进行获取用户名
+
+decode_token = jwtHelper.decodeToken(token);
+$rootScope.username = decode_token.username;
+
+在 UI 中可以直接通过 __username__ 获取用户名
+<span class="hidden-sm hidden-md">__username__</span>
 ```
 
 ## 2 源码解读
@@ -87,13 +114,14 @@ angular.module('app')
 > authmanager
 ```
 {
-    authenticate: authenticate,                                  // 设置 $rootScope.isAuthenticated = true;
-    unauthenticate: unauthenticate,                              // 设置 $rootScope.isAuthenticated = false;
-    getToken: function(){ return invokeToken(config.tokenGetter); },  // 获取 token
+    authenticate: authenticate,                                     // 设置 $rootScope.isAuthenticated = true;
+    unauthenticate: unauthenticate,                                 // 设置 $rootScope.isAuthenticated = false;
+    getToken: function(){ return invokeToken(config.tokenGetter); },// 获取 token
     redirect: function() { return invokeRedirector(config.unauthenticatedRedirector); }, // 重定向位置
-    checkAuthOnRefresh: checkAuthOnRefresh,                      // 在页面刷新时获取身份验证状态
-    redirectWhenUnauthenticated: redirectWhenUnauthenticated,    // 如果有接口返回 401 ，重定向到登录页面
-    isAuthenticated: isAuthenticated                             // 获取 $rootScope.isAuthenticated 状态
+    checkAuthOnRefresh: checkAuthOnRefresh,                         // 在页面刷新时获取身份验证状态
+    redirectWhenUnauthenticated: redirectWhenUnauthenticated,       // 如果有接口返回 401 ，重定向到登录页面
+    isAuthenticated: isAuthenticated,                               // 获取 $rootScope.isAuthenticated 状态
+    redirectWhenUnauthenticatedSSO: redirectWhenUnauthenticatedSSO, // 单点登录跳转
 }
 ```
 ### 2.2 发布、订阅
@@ -203,3 +231,4 @@ https://github.com/thuslako/Portfolio-/blob/92d017a035363b690120d6a2ebbf45ff6a16
 ## 5 传送门
 
 [angularjs 的 $on、$emit、$broadcast](https://www.cnblogs.com/yuzhongwusan/p/4938816.html)
+
