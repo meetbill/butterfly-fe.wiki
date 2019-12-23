@@ -87,10 +87,10 @@ angular.module('app')
 > authmanager
 ```
 {
-    authenticate: authenticate,
-    unauthenticate: unauthenticate,
-    getToken: function(){ return invokeToken(config.tokenGetter); },
-    redirect: function() { return invokeRedirector(config.unauthenticatedRedirector); },
+    authenticate: authenticate,                                  // 设置 $rootScope.isAuthenticated = true;
+    unauthenticate: unauthenticate,                              // 设置 $rootScope.isAuthenticated = false;
+    getToken: function(){ return invokeToken(config.tokenGetter); },  // 获取 token
+    redirect: function() { return invokeRedirector(config.unauthenticatedRedirector); }, // 重定向位置
     checkAuthOnRefresh: checkAuthOnRefresh,                      // 在页面刷新时获取身份验证状态
     redirectWhenUnauthenticated: redirectWhenUnauthenticated,    // 如果有接口返回 401 ，重定向到登录页面
     isAuthenticated: isAuthenticated
