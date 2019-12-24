@@ -12,3 +12,10 @@ var dateAsString = $filter('date')(item_date, "yyyy-MM-dd hh:mm:ss");
 ```
 cellTemplate:'<div class="ui-grid-cell-contents" > __row.entity.create_time | date:"yyyy-MM-dd hh:mm:ss"__</div>',
 ```
+## 3 常见问题
+### 3.1 AngularJS 时间格式问题
+PHP 开发中，一般存的时间戳是秒数，angularjs 的时间戳是毫秒数，所有在视图里处理时间的时候，需要把秒 * 1000 转换为毫秒 
+```
+// 这里的dt1单位是秒
+{{ dt1 * 1000 | date:'yyyy-MM-dd HH:mm:ss' }}
+```
