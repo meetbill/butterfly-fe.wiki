@@ -28,6 +28,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [前端输出格式化 json 数据](https://github.com/meetbill/butterfly-fe/wiki/angular-json)
 >     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
 > * Angulr
+>   * [Angulr demo](https://github.com/meetbill/butterfly-fe/wiki/Angulr_demo)
 >   * [项目目录结构](https://github.com/meetbill/butterfly-fe/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/butterfly-fe/wiki/A_lang)
 > * Angulr 组件
