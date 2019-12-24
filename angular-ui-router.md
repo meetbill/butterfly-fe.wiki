@@ -15,7 +15,13 @@
 * [3 惰性加载](#3-惰性加载)
     * [3.1 将 ocLazyLoad module 添加到你的应用中](#31-将-oclazyload-module-添加到你的应用中)
     * [3.1 配置 ocLazyLoad](#31-配置-oclazyload)
-* [4 常见错误](#4-常见错误)
+* [4 ui.router 传参](#4-uirouter-传参)
+    * [4.1  ui-sref、$state.go 的区别](#41--ui-srefstatego-的区别)
+    * [4.2 如何传递参数](#42-如何传递参数)
+        * [4.2.1 定义参数](#421-定义参数)
+        * [4.2.2 传参（两种方式）](#422-传参两种方式)
+        * [4.2.3 接受参数](#423-接受参数)
+* [5 常见错误](#5-常见错误)
 
 <!-- vim-markdown-toc -->
 
@@ -195,11 +201,75 @@ angular.module('myApp',['oc.lazyLoad']);
 >   * modules 必须要用数组的形式，其中 files 也必须以数组的形式存在，哪怕只需要加载一个文件
 
 
-# 4 常见错误
+# 4 ui.router 传参
+
+## 4.1  ui-sref、$state.go 的区别
+> ui-sref
+```
+ui-sref 一般使用在 <a>...</a>；
+<a ui-sref="message-list">消息中心</a>
+```
+> $state.go
+```
+$state.go('someState') 一般使用在 controller 里面；
+
+.controller('firstCtrl', function($scope, $state) {
+      $state.go('login');
+ });
+
+```
+这两个本质上是一样的东西，我们看 ui-sref 的源码：
+```
+element.bind("click", function(e) {
+    var button = e.which || e.button;
+    if ( !(button > 1 || e.ctrlKey || e.metaKey || e.shiftKey || element.attr('target')) ) {
+
+      var transition = $timeout(function() {
+        // HERE we call $state.go inside of ui-sref
+        $state.go(ref.state, params, options);
+      });
+```
+ui-sref 最后调用的还是 $state.go() 方法
+
+## 4.2 如何传递参数
+
+### 4.2.1 定义参数
+
+> 首先，需要在路由页面定义接受的参数
+```
+.state('app.applycheck_detail', {
+    params:{"id":null},               // 添加此行，定义要接受的参数
+    url: '/applycheck_list',
+    templateUrl: 'static/tpl/applycheck/applycheck_detail.html',
+    resolve: load(['toaster','ui.grid','ui.grid.resizeColumns','ui.grid.pagination','static/js/controllers/cluster/applycheck_detail.js'])
+})
+```
+
+### 4.2.2 传参（两种方式）
+
+> html 之 ui-sref
+```
+ui-sref="app.applycheck_detail({id:__变量id__})"
+```
+> js 之 $state.go()
+```
+$state.go("app.applycheck_detail",{id:__变量id__})
+```
+
+### 4.2.3 接受参数
+
+```
+.controller("TestCtrl",function($scope,$http,$stateParams)
+        {
+            //console.log($stateParams.id)
+        }
+)
+```
+
+# 5 常见错误
 
 >  Could not resolve 'app.xxxx' from state 'app'
 ```
 可以检查下 xxxx 是否在 $stateProvider 上进行配置过
 
 ```
-
