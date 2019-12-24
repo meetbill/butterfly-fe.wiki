@@ -19,6 +19,10 @@ js:enableColumnResizing: false  // 通过控制此项打开和关闭列调整功
 ```
 增加 nav 前端 UI 与 JS 分离
 ```
+> Removed
+```
+删除 ngGrid，展示表格时优先使用 ui-grid
+```
 ## 2.2.2 20191204
 > 修改
 
