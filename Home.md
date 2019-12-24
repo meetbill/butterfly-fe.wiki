@@ -31,6 +31,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [AngularJS 例子](https://www.runoob.com/angularjs/angularjs-examples.html)
 > * Angulr
 >   * [Angulr demo](https://github.com/meetbill/butterfly-fe/wiki/Angulr_demo)
+>   * [Angulr 首页](https://github.com/meetbill/butterfly-fe/wiki/Angulr_index)
 >   * [项目目录结构](https://github.com/meetbill/butterfly-fe/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/butterfly-fe/wiki/A_lang)
 > * Angulr 组件
