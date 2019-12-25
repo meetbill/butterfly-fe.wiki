@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="static/vendor/assets/animate.css/animate.css" type="text/css" />
   # 绝佳的图标字体库和CSS框架
   <link rel="stylesheet" href="static/vendor/assets/font-awesome/css/font-awesome.min.css" type="text/css" />
+  # https://github.com/thesabbir/simple-line-icons 线条图标
   <link rel="stylesheet" href="static/vendor/assets/simple-line-icons/css/simple-line-icons.css" type="text/css" />
   <link rel="stylesheet" href="static/vendor/jquery/bootstrap/dist/css/bootstrap.css" type="text/css" />
 
