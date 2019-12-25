@@ -35,12 +35,19 @@
   <!-- Angular -->
   <script src="static/vendor/angular/angular/angular.min.js"></script>
 
+  # AngularJS 的动画模块，使用 ngAnimate 各种核心指令能为你的应用程序提供动画效果。动画可使用 css 或者 JavaScript 回调函数
   <script src="static/vendor/angular/angular-animate/angular-animate.min.js"></script>
+  # 帮助制作 AngularJS 自定义组件的新模块。
   <script src="static/vendor/angular/angular-aria/angular-aria.min.js"></script>
+  # 帮助制作 AngularJS 自定义组件的新模块。
   <script src="static/vendor/angular/angular-cookies/angular-cookies.min.js"></script>
+  # 
   <script src="static/vendor/angular/angular-messages/angular-messages.min.js"></script>
+  # AngularJS 的动画模块，使用 ngAnimate 各种核心指令能为你的应用程序提供动画效果。动画可使用 css 或者 JavaScript 回调函数。
   <script src="static/vendor/angular/angular-resource/angular-resource.min.js"></script>
+  # 使用 ngSanitize 可安全地解析和在你的应用程序中操作 HTML 数据。
   <script src="static/vendor/angular/angular-sanitize/angular-sanitize.min.js"></script>
+  # 使用 ngSanitize 可安全地解析和在你的应用程序中操作 HTML 数据。
   <script src="static/vendor/angular/angular-touch/angular-touch.min.js"></script>
 
   <script src="static/vendor/angular/angular-ui-router/release/angular-ui-router.min.js"></script>
