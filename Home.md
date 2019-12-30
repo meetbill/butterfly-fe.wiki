@@ -64,6 +64,9 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * [百度前端低代码框架 baidu/amis](https://github.com/baidu/amis)
 > * 基于 vue.js 的 [baidu/NoahV](https://github.com/baidu/NoahV)
 > * [vmware/clarity](https://github.com/vmware/clarity)--------HTML5 + CSS3 + Angular2 合集
+### 百度前端代码规范
+> * https://github.com/ecomfe/fecs/wiki/HowToFix
+> * https://github.com/ecomfe/fecs/wiki/FAQ
 
 
 
