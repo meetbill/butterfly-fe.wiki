@@ -67,6 +67,8 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ### 百度前端代码规范
 > * https://github.com/ecomfe/fecs/wiki/HowToFix
 > * https://github.com/ecomfe/fecs/wiki/FAQ
+### 百度前端代码检查工具
+> * http://fecs.baidu.com/demo
 
 
 
