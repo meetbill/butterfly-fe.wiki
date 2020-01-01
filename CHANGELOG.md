@@ -3,6 +3,11 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.4 20200101
+> Changed
+```
+update jquery 2.1.4 to 2.2.4
+```
 
 ## 2.2.3 20191217
 
