@@ -71,6 +71,9 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * https://github.com/ecomfe/fecs/wiki/FAQ
 ### 百度前端代码检查工具
 > * http://fecs.baidu.com/demo
+### todo
+
+> angular-breadcrumb, 从路由器的用户界面状态生成面包屑
 
 
 
