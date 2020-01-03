@@ -45,7 +45,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
 >   * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
 >   * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
->   * [angular-echarts](https://github.com/meetbill/angular-echarts)
+>   * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
 > * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/butterfly-fe/wiki/A_start)
