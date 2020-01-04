@@ -44,8 +44,9 @@
     * [4.5 tab 页与 get 参数](#45-tab-页与-get-参数)
         * [bootstrap 使用 data-* 属性切换标签页](#bootstrap-使用-data--属性切换标签页)
         * [标签页与 url 参数联动](#标签页与-url-参数联动)
-* [5 日常使用技巧](#5-日常使用技巧)
+* [5 常用指令](#5-常用指令)
     * [5.1 使用 ng-repeat-start 指令合并单元格](#51-使用-ng-repeat-start-指令合并单元格)
+    * [5.2 AngularJS 设置 img (ng-src 和 src 区别）](#52-angularjs-设置-img-ng-src-和-src-区别)
 * [6 常见问题](#6-常见问题)
     * [6.1 controller 不能写成全局](#61-controller-不能写成全局)
     * [6.2 输出字典中的 key](#62-输出字典中的-key)
@@ -91,7 +92,7 @@ AngularJS 指令是扩展的 HTML 属性，带有前缀 ng-
 在 AngularJS 中，服务是一个函数或对象，可在你的 AngularJS 应用中使用。
 
 > * $location 地址服务
-> * $http 
+> * $http
 > * $timeout 超时器
 > * $interval 定时器
 
@@ -155,18 +156,18 @@ AngularJS 提倡用以下这种方法：
 var myApp = angular.module('myApp', [], function () {
 
 })
-    //隐式的依赖注入
+    // 隐式的依赖注入
     // .factory('CustomeService', function ($window) {
     //     console.log($window);
     // })
-    //显示的依赖注入
-    .factory('CustomService',['$window',function (a) {//a参数就是$window
+    // 显示的依赖注入
+    .factory('CustomService',['$window',function (a) {//a 参数就是 $window
         console.log(a);
     }])
-    //隐式的依赖注入
+    // 隐式的依赖注入
     .controller('secondController', function ($scope, CustomService) {
     })
-// //显式的依赖注入(推荐使用)
+// // 显式的依赖注入（推荐使用）
 // .controller('secondController', ['$scope', '$filter', function (a, b) {
 //     console.log(b('json')([1, 2, 3, 4, 5]));
 // }])
@@ -175,7 +176,7 @@ var myApp = angular.module('myApp', [], function () {
 function otherController(a) {
     console.log(a);
 }
-otherController.$inject = ['$scope']; //此处的$scope就是上面的参数a
+otherController.$inject = ['$scope']; // 此处的 $scope 就是上面的参数 a
 ```
 ### 1.2 MVVM
 
@@ -683,7 +684,7 @@ controller.js 的对应 controller 中增加如下信息，其中
 
 
 
-## 5 日常使用技巧
+## 5 常用指令
 ### 5.1 使用 ng-repeat-start 指令合并单元格
 
 ```
@@ -770,6 +771,27 @@ controller.js 的对应 controller 中增加如下信息，其中
 ```
 其中 `$first` 是去掉循环中的第一个元素，因为上面已经有了第一个元素了，不设置此项将会排版错误和第一个元素显示两行
 
+### 5.2 AngularJS 设置 img (ng-src 和 src 区别）
+
+AngularJS 使用 ng-src 替换了 src
+```
+<img ng-src="{{imageUrl}}">
+```
+> 错误写法
+```
+<img src="http://www.coderlady.com/avatar/{{hash}}"/>
+```
+> 正确写法
+```
+<img ng-src="http://www.coderlady.com/avatar/{{hash}}"/>
+```
+
+这是因为在加载页面的时候，在 Angular 加载完成之前，浏览器会试图从 http://www.coderlady.com/avatar/{{hash}} 加载图片，当然这会失败. 一旦 Angular 加载完成以后，浏览器就会明白{{hash}}变量需要被具体值代替，比如 logo.png. 然后就会到正确的 http://www.coderlady.com/avatar/logo.png 去加载图片。这显然就要执行两次操作。
+
+ng-src 就解决了这个问题，因为它会等 Angular 加载完成以后，才会到正确的地址去加载数据。
+
+PS:butterfly-fe 的右上角用户头像，就可以使用 ng-src 进行获取头像
+
 ## 6 常见问题
 ### 6.1 controller 不能写成全局
 angularjs 1.2 和 1.3controller 写法不一样
@@ -795,4 +817,3 @@ $scope.xxx=ooo;
 
 > * [$injector:unpr] 注入错误
 > * [$injector:modulerr] 模块注入错误
-
