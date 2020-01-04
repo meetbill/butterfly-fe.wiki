@@ -6,13 +6,13 @@ Changelog
 ## 2.2.4 20200101
 > Changed
 
-update jquery 2.1.4 to 2.2.4 (https://github.com/meetbill/butterfly-fe/commit/d6dc3670808e27daf2b81aeba97ddad01c9d8128)
+update jquery 2.1.4 to 2.2.4 [commit](https://github.com/meetbill/butterfly-fe/commit/d6dc3670808e27daf2b81aeba97ddad01c9d8128)
 
-add baidu echarts (https://github.com/meetbill/butterfly-fe/commit/821f06399fc5f079442395e831ee16eede98f990)
+add baidu echarts [commit](https://github.com/meetbill/butterfly-fe/commit/821f06399fc5f079442395e831ee16eede98f990)
 
-update ngStorage v0.3.11 (https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
+update ngStorage v0.3.11 [commit](https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
 
-替换 logo 为 static/logo/logo.png (https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
+替换 logo 为 static/logo/logo.png [commit](https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
 
 ## 2.2.3 20191217
 
