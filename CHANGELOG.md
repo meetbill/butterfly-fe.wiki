@@ -8,6 +8,8 @@ Changelog
 ```
 update jquery 2.1.4 to 2.2.4
 add baidu echarts
+update ngStorage v0.3.11
+替换 logo 为 static/logo/logo.png
 ```
 
 ## 2.2.3 20191217
