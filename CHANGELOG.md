@@ -7,6 +7,7 @@ Changelog
 > Changed
 ```
 update jquery 2.1.4 to 2.2.4
+add baidu echarts
 ```
 
 ## 2.2.3 20191217
