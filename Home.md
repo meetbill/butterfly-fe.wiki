@@ -7,6 +7,8 @@ jQuery v2.2.4
 baidu echarts v4.6.0
 ngStorage v0.3.11
 反转风格：Bootstrap v3 (https://github.com/morteza/bootstrap-rtl) --rtl 是 right-to-left 缩写，也就是右对齐
+
+静态资源公共库：https://www.bootcdn.cn/
 ```
 > AngularJS 与 jQuery 区别
 ```
