@@ -12,6 +12,8 @@ add baidu echarts [commit](https://github.com/meetbill/butterfly-fe/commit/821f0
 
 update ngStorage v0.3.11 [commit](https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
 
+update ui-grid 3.2.9 [commit](https://github.com/meetbill/butterfly-fe/commit/671ac53e377a6c1ef7bee586cfaa7fd442ba5daa)
+
 替换 logo 为 static/logo/logo.png [commit](https://github.com/meetbill/butterfly-fe/commit/e46cc22bd70fa3c2191174e265f0b3dc70f1deb4)
 
 ## 2.2.3 20191217
