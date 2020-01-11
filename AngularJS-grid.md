@@ -4,7 +4,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
-* [1 ng-grid](#1-ng-grid)
+* [1 ng-grid-弃用](#1-ng-grid-弃用)
     * [1.1 开始使用](#11-开始使用)
     * [1.2 监听部分变量](#12-监听部分变量)
 * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
@@ -32,11 +32,10 @@
 
 ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里面封装了很多指令，实现表格换行、拖拽等更高级的表格功能
 
-日常使用时使用 [ng-grid](https://github.com/angular-ui/ng-grid-legacy) 就够了
 
-不过 ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 [ui-grid](https://github.com/angular-ui/ui-grid)
+ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 [ui-grid](https://github.com/angular-ui/ui-grid)
 
-## 1 ng-grid
+## 1 ng-grid-弃用
 
 [测试 ng-grid](http://plnkr.co/edit/YeBqa8d6aD61in6YEiW5?p=preview)
 
@@ -433,11 +432,11 @@ function($scope, i18nService) {
         enableGridMenu: true,
         // 是否显示 grid 菜单
         showGridFooter: true,
-        // 是否显示 grid footer
+        // 是否显示 grid footer，grid footer 为页脚的"总行数： 15" 而非分页按钮
         enableHorizontalScrollbar: 1,
-        //grid 水平滚动条是否显示，0- 不显示  1- 显示
+        //grid 水平滚动条是否显示，0- 不显示  1- 显示(默认是 1)
         enableVerticalScrollbar: 0,
-        //grid 垂直滚动条是否显示，0- 不显示  1- 显示
+        //grid 垂直滚动条是否显示，0- 不显示  1- 显示(默认是 1)
         //-------- 分页属性 ----------------
         enablePagination: true,
         // 是否分页，默认为 true，设置为 false 时，即使显示分页按钮也无效果
@@ -669,5 +668,3 @@ function($scope, i18nService) {
     getPage(1, $scope.gridOptions.paginationPageSize);
 });
 ```
-
-
