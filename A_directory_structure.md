@@ -11,6 +11,8 @@
     * [2.2 路由](#22-路由)
         * [路由嵌套](#路由嵌套)
 * [3 html 文件](#3-html-文件)
+* [4 tips](#4-tips)
+    * [4.1 左侧菜单栏图标颜色](#41-左侧菜单栏图标颜色)
 
 <!-- vim-markdown-toc -->
 ## 1 整体结构
@@ -243,3 +245,18 @@ static/tpl/blocks/aside.html-------------- 左侧菜单
 │   └── ui_widgets.html
 ```
 
+## 4 tips
+
+### 4.1 左侧菜单栏图标颜色
+
+```
+static/css/app.css
+
+其中 info 可替换为 primary/info/success/warning/danger/dark
+
+text-info
+text-info-lt
+text-info-lter
+text-info-dk
+text-info-derk
+```
