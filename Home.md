@@ -18,6 +18,12 @@ jQuery： 通过显示操作浏览器中的 DOM 来创建应用程序（适合�
 AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ```
 
+> 禁止 favicon.ico 请求
+```
+可以在页面的 <head> 区域，加上如下代码实现屏蔽：
+<link rel="icon" href="data:image/ico;base64,aWNv">
+```
+
 > * Bootstrap 基础
 >   * [Bootstrap 栅栏布局](https://github.com/meetbill/butterfly-fe/wiki/bootstrap_grid)
 >   * [Bootstrap table](https://github.com/meetbill/butterfly-fe/wiki/bootstrap_table)
