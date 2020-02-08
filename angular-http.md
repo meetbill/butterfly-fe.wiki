@@ -31,7 +31,33 @@ headers: 响应头
 config: 请求的 config 对象
 statusText: 响应的状态文本
 ```
+#### 例子
+```
+$http.get('app/list',
+                {
+                    params:params
+                }
+            ).then(
+                function successCallback(response)
+                {
+                    $scope.myData = response.data.data.list;
+                    $scope.gridOptions.totalItems = response.data.data.total;
+                    if (response.data.code != 0) {
+                        $scope.pop('error', '', response.data.message);
+                        return;
+                    }
+                    if ($scope.gridOptions.totalItems == '0') {
+                        $scope.pop('warning', '', '未查询到数据');
+                    }
+                },
+                function errorCallback(response)
+                {
+                    console.log(response.data)
+                    $scope.pop('error', '', '服务端异常');
 
+                }
+            );
+```
 ### 2.2 传递参数
 
 > $http.get 请求数据的格式
