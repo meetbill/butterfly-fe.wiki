@@ -3,6 +3,13 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.5 20200209
+### Changed
+> update Toaster 0.4.15 to 3.0.0
+
+### Added
+> 封装 http 命令为 Request
+
 ## 2.2.4 20200101
 ### Changed
 
@@ -161,5 +168,3 @@ $.extend( true, DataTable.defaults, {
 [Keep a Changelog]: https://keepachangelog.com/zh-CN/1.0.0/
 [Semantic Versioning]: https://semver.org/lang/zh-CN/
 [PEP-440]: https://www.python.org/dev/peps/pep-0440/
-
-
