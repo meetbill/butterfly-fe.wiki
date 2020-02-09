@@ -7,6 +7,12 @@
         * [例子](#例子)
     * [2.2 传递参数](#22-传递参数)
     * [2.3 自动序列化](#23-自动序列化)
+* [3 封装 http](#3-封装-http)
+    * [作用](#作用)
+    * [module](#module)
+    * [示例](#示例)
+        * [get](#get)
+        * [post](#post)
 
 <!-- vim-markdown-toc -->
 
@@ -82,3 +88,44 @@ $http.post(URL,{
 > * 转换请求：如果请求的配置对象属性中包含 JS 对象，这个对象就序列化成 JSON 格式。
 > * 转换响应：如果检测到了 XSRF 前缀，则直接丢弃。如果检测到了 JSON 响应，则使用 JSON 解析器对它进行反序列化。
 
+## 3 封装 http
+
+### 作用
+
+只需要编写处理请求逻辑，异常请求处理逻辑部分统一由模块处理，同时可以设置是否进行弹出消息（使用 toaster）
+
+### module
+
+文件：src/static/js/services/services.js
+
+借鉴：https://github.com/inpanel/inpanel/blob/master/static/js/services.js
+
+### 示例
+#### get
+> 普通请求（默认成功后会弹出消息，如果响应 body 中有 stat 属性的话）
+```
+Request.get("/bianque/api?item_name=xxx_status",function(res){
+            $scope.group_status = res;
+        });
+```
+> 设置不进行弹出消息
+```
+Request.get("/bianque/api?item_name=xxx_status",function(res){
+            $scope.group_status = res;
+        },false,true);
+```
+#### post
+> 普通请求
+```
+Request.post("/bianque/api",
+        {
+            'item_name':'xxx_status'
+        },
+        function(res){
+            $scope.group_status = res;
+        });
+```
+> 设置不进行弹出消息
+```
+如 get 请求
+```
