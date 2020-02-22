@@ -3,6 +3,10 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.6 20200222
+### Changed
+> 左侧菜单增加一级跳转链接
+
 ## 2.2.5 20200209
 ### Changed
 > update Toaster 0.4.15 to 3.0.0
