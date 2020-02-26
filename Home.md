@@ -9,6 +9,7 @@ ngStorage v0.3.11
 反转风格：Bootstrap v3 (https://github.com/morteza/bootstrap-rtl) --rtl 是 right-to-left 缩写，也就是右对齐
 
 静态资源公共库：https://www.bootcdn.cn/
+标记(markup)：即双大括号{{x}}/__x__ ，在 ng-开头或者 ui-sref 等 Angularjs 的指令中，是不需要加的，加了的话，有可能会有问题，因为会在变量中查询两次
 ```
 > AngularJS 与 jQuery 区别
 ```
