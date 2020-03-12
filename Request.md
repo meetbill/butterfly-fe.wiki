@@ -2,6 +2,12 @@
 
 ## 封装 http 请求
 ### 接口
+```
+{
+    "stat": "OK",                       // "OK" 或者其他失败信息
+    "data": {}                          // data
+}
+```
 ### 封装请求
 ```
 angular.module('appservices', ['toaster']).factory('Request', ['$http', '$rootScope', '$location', '$timeout', 'toaster',
