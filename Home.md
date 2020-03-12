@@ -32,7 +32,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * JS 基础
 >   * [js](https://github.com/meetbill/butterfly-fe/wiki/js) ---[菜鸟教程](https://www.runoob.com/js/js-tutorial.html)
 >   * [angularjs](https://github.com/meetbill/butterfly-fe/wiki/angularjs)
->     * [angular-http 及封装 http 请求](https://github.com/meetbill/butterfly-fe/wiki/angular-http)
+>     * [angular-http 及自定义 factory 之 Request](https://github.com/meetbill/butterfly-fe/wiki/angular-http)
 >     * [angular-service](https://github.com/meetbill/butterfly-fe/wiki/angular-service)
 >     * [angular-module](https://github.com/meetbill/butterfly-fe/wiki/angular-module)
 >     * [angular-template](https://github.com/meetbill/butterfly-fe/wiki/angular-template)
@@ -58,7 +58,6 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
 >   * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
 >   * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
->   * [自定义 factory 之 Request](https://github.com/meetbill/butterfly-fe/wiki/Request)
 > * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/butterfly-fe/wiki/A_start)
