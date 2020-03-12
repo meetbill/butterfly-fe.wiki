@@ -1,6 +1,8 @@
 # Request
 
 ## 封装 http 请求
+### 接口
+### 封装请求
 ```
 angular.module('appservices', ['toaster']).factory('Request', ['$http', '$rootScope', '$location', '$timeout', 'toaster',
 function($http, $scope, $location, $timeout, toaster) {
