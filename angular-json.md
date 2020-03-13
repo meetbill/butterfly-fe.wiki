@@ -5,6 +5,7 @@
 * [1 前言](#1-前言)
     * [1.1 $http 默认返回的是 json 对象](#11-http-默认返回的是-json-对象)
     * [1.2 场景](#12-场景)
+    * [1.3 JSON 和 JS 对象相互转换](#13-json-和-js-对象相互转换)
 * [2 操作步骤](#2-操作步骤)
     * [2.1 json 对象转换为 json 字符串 ---js 部分](#21-json-对象转换为-json-字符串----js-部分)
     * [2.2 前端格式化输出 --- Html 部分](#22-前端格式化输出-----html-部分)
@@ -25,6 +26,29 @@
 
 ```
 前端展示格式化的 json 数据，比如参数之类的
+```
+
+### 1.3 JSON 和 JS 对象相互转换
+
+> JSON 与 JS 对象的关系
+```
+JSON 是 JS 对象的字符串表示法，它使用文本表示一个 JS 对象的信息，本质是一个字符串。
+```
+
+angularjs 中有 fromJson 和 toJson 两个方法用于处理 json 和 JS 对象之间的转换
+
+```
+var obj = {a: 'ni', b: 'hao'};          //这是一个对象，注意键名也是可以使用引号包裹的
+var json = '{"a": "ni", "b": "hao"}';   //这是一个 JSON 字符串，本质是一个字符串
+```
+
+> JSON 转换为 JS 对象
+```
+obj = angular.fromJson(json)
+```
+> JS 对象转换为 JSON
+```
+json = angular.toJson(obj)
 ```
 
 ## 2 操作步骤
@@ -57,4 +81,3 @@ for (var i = 0; i < $scope.task_detail.tasks.length; i++) {
 
 > * [bootstrap-table 表格中格式化输出后端返回的 json 数据](https://blog.csdn.net/yaomingyang/article/details/80328515)
 > * [漫谈 pre 的样式](https://www.techug.com/post/styling-pre-tag.html)
-
