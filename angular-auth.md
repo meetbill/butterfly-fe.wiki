@@ -162,7 +162,7 @@ angular.module('app')
           // 如下为新增内容
           // 检查是否 jwt token 是否已过期
           authManager.checkAuthOnRefresh();
-          // 监听 'unauthenticated' ，然后决定是否进行跳转等操作
+          // 开启订阅 'unauthenticated' 事件，然后决定是否进行跳转等操作
           authManager.redirectWhenUnauthenticated()
       }
     ]
