@@ -2,13 +2,16 @@
 <!-- vim-markdown-toc GFM -->
 
 * [1 认证](#1-认证)
-    * [1.1 Angular-jwt](#11-angular-jwt)
+    * [1.1 Angular-jwt 部署](#11-angular-jwt-部署)
         * [1.1.1 加载 js 及注入模块](#111-加载-js-及注入模块)
         * [1.1.2 使用（默认未打开）](#112-使用默认未打开)
+    * [1.2 处理认证失败事件](#12-处理认证失败事件)
+        * [跳转到 butterfly-fe 站内登录页面](#跳转到-butterfly-fe-站内登录页面)
+        * [登录到 butterfly-auth /auth/ssologin](#登录到-butterfly-auth-authssologin)
 * [2 源码解读](#2-源码解读)
     * [2.1 authManager](#21-authmanager)
     * [2.2 发布、订阅](#22-发布订阅)
-    * [2.3 如何获取认证失败后的响应](#23-如何获取认证失败后的响应)
+    * [2.3 HTTP jwtInterceptor 拦截器](#23-http-jwtinterceptor-拦截器)
 * [3 鉴权](#3-鉴权)
     * [3.1 个人想的处理方式](#31-个人想的处理方式)
 * [4 他山之石](#4-他山之石)
@@ -16,7 +19,7 @@
 
 <!-- vim-markdown-toc -->
 ## 1 认证
-### 1.1 Angular-jwt
+### 1.1 Angular-jwt 部署
 
 [angular-jwt](https://github.com/auth0/angular-jwt)
 
@@ -48,7 +51,7 @@ angular.module('app', [
 
 使用此模块，需要知道如何在本地获取 token，登录失败时如何操作，获取 token 中的信息
 
-> 文件：config.js----初始化配置
+> 文件：config.js---- 拦截器及相关配置
 ```javascript
 .config(['$httpProvider','jwtOptionsProvider',function($httpProvider, jwtOptionsProvider) {
     // Please note we're annotating the function so that the $injector works when the file is minified
@@ -75,7 +78,7 @@ angular.module('app', [
 
 ```
 
-> 文件：config.router.js
+> 文件：config.router.js  订阅特定事件
 ```
 angular.module('app')
   .run(
@@ -104,6 +107,26 @@ $rootScope.username = decode_token.username;
 
 在 UI 中可以直接通过 __username__ 获取用户名
 <span class="hidden-sm hidden-md">__username__</span>
+```
+
+### 1.2 处理认证失败事件
+
+#### 跳转到 butterfly-fe 站内登录页面
+
+监听到 "unauthenticated" 事件，进行跳转到站内登录路由
+
+> 文件：config.router.js
+```
+authManager.redirectWhenUnauthenticated()
+```
+
+#### 登录到 butterfly-auth /auth/ssologin
+
+如果认证使用的 "单点登录 SSO", 则监听到 "unauthenticated" 事件，进行跳转到站外登录接口
+
+> 文件：config.router.js
+```
+authManager.redirectWhenUnauthenticatedSSO()
 ```
 
 ## 2 源码解读
@@ -164,12 +187,15 @@ angular.module('app')
           authManager.checkAuthOnRefresh();
           // 开启订阅 'unauthenticated' 事件，然后决定是否进行跳转等操作
           authManager.redirectWhenUnauthenticated()
+          // 开启订阅 'unauthenticated' 事件，进行单点登录操作，跳转到站外登录接口
+          authManager.redirectWhenUnauthenticatedSSO()
       }
     ]
   )
 ```
 > 订阅之事件处理
 
+跳转站内登录接口
 ```javascript
 function redirectWhenUnauthenticated() {
     $rootScope.$on('unauthenticated', function () {
@@ -178,21 +204,22 @@ function redirectWhenUnauthenticated() {
     });
 }
 ```
+跳转站外登录接口
+```
+function redirectWhenUnauthenticatedSSO() {
+        $rootScope.$on('unauthenticated', function (event,response) {
+          unauthenticate();
+          target_url = response.data.data.redirect;
+          $window.location.href = target_url;
+        });
+      }
+```
 
-### 2.3 如何获取认证失败后的响应
+### 2.3 HTTP jwtInterceptor 拦截器
 
-拦截器检查响应的 HTTP 响应码为 401 时，则将 response 发送给了子 controller
-
-子 controller 可以通过如下方式获取 response
-
-```javascript
-function redirectWhenUnauthenticated() {
-    $rootScope.$on('unauthenticated', function (event,data) {
-        console.log(data) // 这的 data 就是完整的 response 响应
-        invokeRedirector(config.unauthenticatedRedirector);
-        unauthenticate();
-    });
-}
+> angular/angularJwt/services/interceptor.js
+```
+拦截器检查 responseError 时，则发布 'unauthenticated' 事件
 ```
 
 ## 3 鉴权
@@ -232,4 +259,3 @@ https://github.com/thuslako/Portfolio-/blob/92d017a035363b690120d6a2ebbf45ff6a16
 
 > * [angularjs 的 $on、$emit、$broadcast](https://www.cnblogs.com/yuzhongwusan/p/4938816.html)
 > * [butterfly 接口规范](https://github.com/meetbill/butterfly/wiki/butterfly_requestflow)
-
