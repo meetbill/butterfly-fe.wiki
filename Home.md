@@ -37,6 +37,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [angular-module](https://github.com/meetbill/butterfly-fe/wiki/angular-module)
 >     * [angular-template](https://github.com/meetbill/butterfly-fe/wiki/angular-template)
 >     * [angularJS 时间戳处理](https://github.com/meetbill/butterfly-fe/wiki/angular-time)
+>     * [angularJS 使用 ng-repeat-start 指令简单合并单元格](https://github.com/meetbill/butterfly-fe/wiki/angular-ng-repeat-start)
 >   * [AngularJS tips]
 >     * [前端输出格式化 json 数据](https://github.com/meetbill/butterfly-fe/wiki/angular-json)
 >     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
