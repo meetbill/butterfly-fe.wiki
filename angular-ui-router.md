@@ -204,6 +204,10 @@ angular.module('myApp',['oc.lazyLoad']);
 ## 3.3 使用 ocLazyLoad 
 
 ```
+// 添加已经定义好的 module (上面配置的)
+$ocLazyLoad.load('TestModule')
+or
+// 比如要惰性加载的是自定义的 controller
 $ocLazyLoad.load("xxxxxxx/main.js");
 ```
 备注：此处集成在 "config.router.js"
