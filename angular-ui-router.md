@@ -14,7 +14,8 @@
     * [2.6 ui-view 指令](#26-ui-view-指令)
 * [3 惰性加载](#3-惰性加载)
     * [3.1 将 ocLazyLoad module 添加到你的应用中](#31-将-oclazyload-module-添加到你的应用中)
-    * [3.1 配置 ocLazyLoad](#31-配置-oclazyload)
+    * [3.2 配置 ocLazyLoad](#32-配置-oclazyload)
+    * [3.3 使用 ocLazyLoad](#33-使用-oclazyload)
 * [4 ui.router 传参](#4-uirouter-传参)
     * [4.1  ui-sref、$state.go 的区别](#41--ui-srefstatego-的区别)
     * [4.2 如何传递参数](#42-如何传递参数)
@@ -178,7 +179,7 @@ PS: 使用驼峰法来命名一个指令， uiNav, 但在使用它时需要以 -
 angular.module('myApp',['oc.lazyLoad']);
 ```
 
-## 3.1 配置 ocLazyLoad
+## 3.2 配置 ocLazyLoad
 
 > static/js/config.lazyload.js
 ```
@@ -200,6 +201,12 @@ angular.module('myApp',['oc.lazyLoad']);
 > * modules：用于定义你需要动态加载的模块。定义每个模块的名字需要唯一。
 >   * modules 必须要用数组的形式，其中 files 也必须以数组的形式存在，哪怕只需要加载一个文件
 
+## 3.3 使用 ocLazyLoad 
+
+```
+$ocLazyLoad.load("xxxxxxx/main.js");
+```
+备注：此处集成在 "config.router.js"
 
 # 4 ui.router 传参
 
@@ -271,5 +278,4 @@ $state.go("app.applycheck_detail",{id:__变量id__})
 >  Could not resolve 'app.xxxx' from state 'app'
 ```
 可以检查下 xxxx 是否在 $stateProvider 上进行配置过
-
 ```
