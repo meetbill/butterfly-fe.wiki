@@ -49,16 +49,24 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [项目目录结构](https://github.com/meetbill/butterfly-fe/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/butterfly-fe/wiki/A_lang)
 > * Angulr 组件
->   * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
->   * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
->   * [angularJwt 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
->   * [angular-cookies](https://github.com/meetbill/butterfly-fe/wiki/angular-cookies)
->   * [ngstorage 及持久化信息](https://github.com/meetbill/butterfly-fe/wiki/ngstorage)
->   * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
->   * [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
->   * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
->   * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
->   * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
+>   * 路由
+>     * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
+>   * 表格
+>     * [ ] [Jquery 表格 DataTables](https://github.com/DataTables/DataTables) --- 6.4k star(官方编辑功能需要收费)
+>     * [X] [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
+>   * 表单
+>     * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
+>   * 认证
+>     * [angularJwt 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
+>   * 持久化
+>     * [angular-cookies](https://github.com/meetbill/butterfly-fe/wiki/angular-cookies)
+>     * [ngstorage 及持久化信息](https://github.com/meetbill/butterfly-fe/wiki/ngstorage)
+>   * 通知
+>     * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
+>     * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
+>   * 图标
+>     * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
+>     * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
 > * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/butterfly-fe/wiki/A_start)
@@ -89,6 +97,3 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ### todo
 
 > angular-breadcrumb, 从路由器的用户界面状态生成面包屑
-
-
-
