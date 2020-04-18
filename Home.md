@@ -54,6 +54,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * 表格
 >     * [ ] [Jquery 表格 DataTables](https://github.com/DataTables/DataTables) --- 6.4k star(官方编辑功能需要收费)
 >     * [X] [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html)
+>     * [X] [Smart-Table](https://github.com/lorenzofox3/Smart-Table) --- 1.8k star
 >   * 表单
 >     * [angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
 >   * 认证
