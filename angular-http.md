@@ -135,10 +135,19 @@ Request.post("/bianque/api",
 
 ## 4 封装 http 请求实现
 ### 接口
+> response 方式1
 ```
 {
     "stat": "OK",                       // "OK" 或者其他失败信息
     "data": {}                          // data
+}
+```
+> response 方式2
+```
+{
+    "code": 0
+    "message": "OK"
+    "data": {}
 }
 ```
 ### 封装请求
@@ -221,4 +230,3 @@ function($http, $scope, $location, $timeout, toaster) {
     return Request;
 }])
 ```
-
