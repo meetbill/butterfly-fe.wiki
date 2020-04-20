@@ -12,6 +12,7 @@
     * [module](#module)
     * [示例](#示例)
         * [get](#get)
+            * [$httpParamSerializerJQLike 和 $httpParamSerializer 之间的不同](#httpparamserializerjqlike-和-httpparamserializer-之间的不同)
         * [post](#post)
 * [4 封装 http 请求实现](#4-封装-http-请求实现)
     * [接口](#接口)
@@ -107,9 +108,19 @@ $http.post(URL,{
 #### get
 > 普通请求（默认成功后会弹出消息，如果响应 body 中有 stat 属性的话）
 ```
-Request.get("/bianque/api?item_name=xxx_status",function(res){
+Request.get('/bianque/api?item_name=xxx_status',function(res){
             $scope.group_status = res;
         });
+
+Request.get('/bianque/api?item_name=' + 'xxx_status',function(res){
+            $scope.group_status = res;
+        });
+
+var params = {};
+params['item_name'] = 'xxx_status'
+
+//item_name=xxx_status
+$httpParamSerializer(params)
 ```
 > 设置不进行弹出消息
 ```
@@ -117,6 +128,19 @@ Request.get("/bianque/api?item_name=xxx_status",function(res){
             $scope.group_status = res;
         },false,true);
 ```
+
+##### $httpParamSerializerJQLike 和 $httpParamSerializer 之间的不同
+> 数组类型 像 {sites:['google', 'Facebook']}:
+```
+$httpParamSerializer 会返回 sites=google&sites=facebook
+$httpParamSerializerJQLike  会返回 sites[]=google&sites[]=facebook
+```
+> 对象类型 像  {address: {city: 'LA', country: 'USA'}}:
+```
+$httpParamSerializer 会返回  address={"city": "LA", country: "USA"}
+$httpParamSerializerJQLike 会返回  address[city]=LA&address[country]=USA
+```
+
 #### post
 > 普通请求
 ```
@@ -135,14 +159,14 @@ Request.post("/bianque/api",
 
 ## 4 封装 http 请求实现
 ### 接口
-> response 方式1
+> response 方式 1
 ```
 {
     "stat": "OK",                       // "OK" 或者其他失败信息
     "data": {}                          // data
 }
 ```
-> response 方式2
+> response 方式 2
 ```
 {
     "code": 0
@@ -155,7 +179,7 @@ Request.post("/bianque/api",
 angular.module('appservices', ['toaster']).factory('Request', ['$http', '$rootScope', '$location', '$timeout', 'toaster',
 function($http, $scope, $location, $timeout, toaster) {
 
-    //---------------提示信息---------------
+    //--------------- 提示信息 ---------------
     $scope.toaster = {
         type: 'success',
         title: 'Title',
@@ -165,13 +189,13 @@ function($http, $scope, $location, $timeout, toaster) {
     $scope.pop = function(type, title, text) {
         toaster.pop(type, '', text);
     };
-    //---------------提示信息---------------end
+    //--------------- 提示信息 ---------------end
     var Request = {};
 
     var _successFuncBinder = function(callback, quiet) {
         return function(data) {
             $scope.processing = false;
-            // 如果返回 response 中含有 stat 属性, 则 stat 为非 "OK" 时，则 stat 内容为异常信息
+            // 如果返回 response 中含有 stat 属性，则 stat 为非 "OK" 时，则 stat 内容为异常信息
             if (!quiet && data.stat) {
                 if (data.stat == "OK") {
                     $scope.pop('success', '', data.stat);
@@ -180,7 +204,7 @@ function($http, $scope, $location, $timeout, toaster) {
                 }
             }
 
-            // 如果返回 response 中含有 code 属性, 则 code 为非 0 时，则 message 内容为异常信息
+            // 如果返回 response 中含有 code 属性，则 code 为非 0 时，则 message 内容为异常信息
             if (!quiet && data.code) {
                 if (data.code == 0) {
                     $scope.pop('success', '', data.message);
@@ -230,3 +254,4 @@ function($http, $scope, $location, $timeout, toaster) {
     return Request;
 }])
 ```
+
