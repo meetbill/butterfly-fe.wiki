@@ -1,4 +1,5 @@
 ## angular-xeditable
+[https://github.com/vitalets/angular-xeditable](https://github.com/vitalets/angular-xeditable)
 
 Angular-xeditable 是 AngularJS 指令绑定，允许创建（可编辑元素） editable elements，这种技术被称之为 click-to-edit 或 edit-in-place。
 
