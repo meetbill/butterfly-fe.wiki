@@ -1,5 +1,8 @@
 Welcome to the butterfly_fe(butterfly 前端) wiki!
-> 版本
+
+<details>
+<summary>版本信息</summary>
+
 ```
 AngularJS v1.5.8
 Bootstrap v3.3.4
@@ -11,6 +14,7 @@ ngStorage v0.3.11
 静态资源公共库：https://www.bootcdn.cn/
 标记(markup)：即双大括号{{x}}/__x__ ，在 ng-开头或者 ui-sref 等 Angularjs 的指令中，是不需要加的，加了的话，有可能会有问题，因为会在变量中查询两次
 ```
+
 > AngularJS 与 jQuery 区别
 ```
 在 web 应用开发模式上有着完全不同的思路：
@@ -18,6 +22,7 @@ ngStorage v0.3.11
 jQuery： 通过显示操作浏览器中的 DOM 来创建应用程序（适合回合式应用）
 AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ```
+</details>
 
 > 禁止 favicon.ico 请求
 ```
