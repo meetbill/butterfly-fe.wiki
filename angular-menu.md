@@ -3,18 +3,18 @@
 
 <!-- vim-markdown-toc GFM -->
 
-* [0 html 基础](#0-html-基础)
-* [1 静态菜单](#1-静态菜单)
-* [2 动态菜单](#2-动态菜单)
-    * [2.1 前端界面](#21-前端界面)
-    * [2.2 路由](#22-路由)
-    * [2.3 controller](#23-controller)
+* [1 html 基础](#1-html-基础)
+* [2 静态菜单](#2-静态菜单)
+* [3 动态菜单](#3-动态菜单)
+    * [3.1 前端界面](#31-前端界面)
+    * [3.2 路由](#32-路由)
+    * [3.3 controller](#33-controller)
 
 <!-- vim-markdown-toc -->
 
 动态控制侧边栏菜单主要就是根据用户的角色自动更新 static/tpl/blocks/nav.html 文件
 
-## 0 html 基础
+## 1 html 基础
 
 > 列表标签
 ```
@@ -26,7 +26,7 @@
 即在<ul> </ul>中写入<li>可以构成一个无序列表，而在<ol> </ol>中写入<li>构成的是一个有序列表
 ```
 
-## 1 静态菜单
+## 2 静态菜单
 
 > static/tpl/blocks/nav.html 静态菜单
 ```
@@ -64,9 +64,9 @@
 <!-- / list -->
 ```
 
-## 2 动态菜单
+## 3 动态菜单
 
-### 2.1 前端界面
+### 3.1 前端界面
 
 > static/tpl/blocks/nav.html
 ```javascript
@@ -101,7 +101,7 @@
 <!-- / list -->
 ```
 
-### 2.2 路由
+### 3.2 路由
 > static/js/config.router.js
 ```javascript
 .state('app', {
@@ -113,7 +113,7 @@
 })
 ```
 
-### 2.3 controller
+### 3.3 controller
 > static/js/controllers/blocks/nav.js
 ```
 'use strict';
@@ -170,4 +170,3 @@ app.controller('navController', ['$scope', function($scope) {
 >   * sref: config.router.js 中的 ui state
 >   * description: 前端页面展示信息
 >   * sort: 前端菜单排序(数字越小，越在前面)
-
