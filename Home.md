@@ -69,7 +69,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * 通知
 >     * [AngularJS-Toaster 通知提示框插件](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-Toaster)
 >     * [对话框](https://github.com/meetbill/butterfly-fe/wiki/dialog)
->   * 图标
+>   * 图表
 >     * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
 >     * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
 > * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
