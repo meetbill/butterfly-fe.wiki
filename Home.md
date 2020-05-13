@@ -40,7 +40,6 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [angularJS 使用 ng-repeat-start 指令简单合并单元格](https://github.com/meetbill/butterfly-fe/wiki/angular-ng-repeat-start)
 >   * [AngularJS tips]
 >     * [前端输出格式化 json 数据](https://github.com/meetbill/butterfly-fe/wiki/angular-json)
->     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
 >     * [AngularJS 例子](https://www.runoob.com/angularjs/angularjs-examples.html)
 >     * [url 上添加随机数防止缓存](https://www.jianshu.com/p/c40d6f5aef40)
 >     * [angularjs 中的 iframe 标签 ng-src 路径](https://github.com/meetbill/butterfly-fe/wiki/angularjs_iframe)
@@ -50,6 +49,8 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [项目目录结构](https://github.com/meetbill/butterfly-fe/wiki/A_directory_structure)
 >   * [语言设置](https://github.com/meetbill/butterfly-fe/wiki/A_lang)
 > * Angulr 组件
+>   * 菜单
+>     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
 >   * 路由
 >     * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
 >   * 表格(分页，搜索，编辑)---后端实现分页和搜索，前端实现编辑
