@@ -6,6 +6,7 @@
 * [angular-ui/bootstrap](#angular-uibootstrap)
     * [属性](#属性)
     * [例子](#例子)
+* [其他](#其他)
 
 <!-- vim-markdown-toc -->
 
@@ -115,4 +116,15 @@ var ModalInstanceCtrl = function($scope, $modalInstance, items) {
         $modalInstance.dismiss('cancel');
     };
 };
+```
+
+## 其他
+
+可以看到 html 中有段 script 脚本
+
+> 可以替换为
+```
+<script type="text/ng-template" id="myModalContent.html">
+    <div ng-include = "'static/tpl/modal.html'" ></div>
+</script>
 ```
