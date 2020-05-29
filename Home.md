@@ -68,6 +68,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [ ] 外部链接: [bootstrap-table](https://github.com/wenzhixin/bootstrap-table) --- 10.3k star
 >   * 表单
 >     * [Angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
+>     * [modal](https://github.com/meetbill/butterfly-fe/wiki/modal)
 >   * 认证
 >     * [angularJwt 认证及鉴权](https://github.com/meetbill/butterfly-fe/wiki/angular-auth)
 >   * 持久化
