@@ -1,14 +1,15 @@
 # modal
-
-
 <!-- vim-markdown-toc GFM -->
 
+* [modal 相关库](#modal-相关库)
 * [angular-ui/bootstrap](#angular-uibootstrap)
     * [属性](#属性)
     * [例子](#例子)
 * [其他](#其他)
 
 <!-- vim-markdown-toc -->
+
+## modal 相关库
 
 > * [likeastore/ngDialog](https://github.com/likeastore/ngDialog) ---- 3.2K star
 > * [jschr/bootstrap-modal](https://github.com/jschr/bootstrap-modal) ---- 5.1K star
