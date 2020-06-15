@@ -8,6 +8,7 @@
     * [提示框 prompt()](#提示框-prompt)
 * [JavaScript splice() 方法在循环中只删除一部分解决方法](#javascript-splice-方法在循环中只删除一部分解决方法)
 * [数字与字符串比较](#数字与字符串比较)
+* [js 属性对象的 hasOwnProperty 方法](#js-属性对象的-hasownproperty-方法)
 
 <!-- vim-markdown-toc -->
 
@@ -68,3 +69,31 @@ prompt 是提示框，返回输入的消息，或者其默认值提示框经常�
 ## 数字与字符串比较
 
 [js 字符串与数字之间的比较](https://www.cnblogs.com/xiaotianrui/p/8213425.html)
+
+## js 属性对象的 hasOwnProperty 方法
+
+可以通过 hasOwnProperty 判断对象是否包含特定的自身（非继承）属性。Object 的 hasOwnProperty() 方法返回一个布尔值
+```
+ // update
+$scope.save = function(data) {
+    // appid 从 URL 中进行获取
+    data["appid"] = $stateParams.appid
+    if ($scope.groupData.hasOwnProperty(data.key))
+    {
+        // update
+        Request.post('/wuxing/group_update', data ,
+        function (res) {
+            $scope.get_list();
+        });
+    }
+    else
+    {
+        // create
+        Request.post('/wuxing/group_create', data ,
+        function (res) {
+            $scope.get_list();
+        });
+    }
+
+};
+```
