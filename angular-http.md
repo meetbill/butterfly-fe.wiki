@@ -5,6 +5,7 @@
 * [2 使用](#2-使用)
     * [2.1 请求方法](#21-请求方法)
         * [例子](#例子)
+        * [请求方法 (post, put, get, delete)](#请求方法-post-put-get-delete)
     * [2.2 传递参数](#22-传递参数)
     * [2.3 自动序列化](#23-自动序列化)
 * [3 封装 http](#3-封装-http)
@@ -68,6 +69,59 @@ $http.get('app/list',
 
             }
         );
+```
+#### 请求方法 (post, put, get, delete)
+```
+angular.module('name')
+    .controller('ctrlName', ['$scope', '$http', function($scope, $http) {
+        // post
+        $http.post(url, {
+                key1 : value1,
+                key2 : value2,
+                // ...
+                keyN : valueN
+            }).success(function(data, status, headers, config) {
+                // TODO
+            }).error(function(data, status, headers, config) {
+                // TODO
+            });
+            
+        // put
+        $http.put(url, {
+                key1 : value1,
+                key2 : value2,
+                // ...
+                keyN : valueN
+            }).success(function(data, status, headers, config) {
+                // TODO
+            }).error(function(data, status, headers, config) {
+                // TODO
+            });
+            
+        // get
+        $http.get(url, {
+                key1 : value1,
+                key2 : value2,
+                // ...
+                keyN : valueN
+            }).success(function(data, status, headers, config) {
+                // TODO
+            }).error(function(data, status, headers, config) {
+                // TODO
+            });
+            
+        // delete
+        $http.delete(url, {
+                key1 : value1,
+                key2 : value2,
+                // ...
+                keyN : valueN
+            }).success(function(data, status, headers, config) {
+                // TODO
+            }).error(function(data, status, headers, config) {
+                // TODO
+            });
+    }]);
 ```
 ### 2.2 传递参数
 
@@ -254,4 +308,3 @@ function($http, $scope, $location, $timeout, toaster) {
     return Request;
 }])
 ```
-
