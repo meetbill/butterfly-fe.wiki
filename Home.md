@@ -36,6 +36,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * [css 属性](https://www.runoob.com/cssref/css3-pr-word-wrap.html)
 > * JS 基础
 >   * [js](https://github.com/meetbill/butterfly-fe/wiki/js) ---[菜鸟教程](https://www.runoob.com/js/js-tutorial.html)
+>   * [js-time](https://github.com/meetbill/butterfly-fe/wiki/js-time)
 >   * [angularjs](https://github.com/meetbill/butterfly-fe/wiki/angularjs)
 >     * [angular-http 及自定义 factory 之 Request](https://github.com/meetbill/butterfly-fe/wiki/angular-http)
 >     * [angular-service](https://github.com/meetbill/butterfly-fe/wiki/angular-service)
