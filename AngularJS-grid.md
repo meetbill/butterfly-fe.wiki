@@ -3,27 +3,29 @@
 
 <!-- vim-markdown-toc GFM -->
 
-* [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
-* [1 ng-grid-弃用](#1-ng-grid-弃用)
-    * [1.1 开始使用](#11-开始使用)
-    * [1.2 监听部分变量](#12-监听部分变量)
-* [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
-    * [2.1 A string value in options.columnDefs is no longer supported.](#21-a-string-value-in-optionscolumndefs-is-no-longer-supported)
-    * [2.2 All columns within columnDefs must have a name or a field.](#22-all-columns-within-columndefs-must-have-a-name-or-a-field)
-    * [2.3 ui-grid uses an isolate scope](#23-ui-grid-uses-an-isolate-scope)
-    * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
-* [3 ng-grid option](#3-ng-grid-option)
-    * [3.1 Grid Options](#31-grid-options)
-    * [3.2 ColumnDefs Options](#32-columndefs-options)
-* [4 tips](#4-tips)
-    * [4.1 使用 ng-class 动态变换样式](#41-使用-ng-class-动态变换样式)
-        * [ng-class 使用](#ng-class-使用)
-        * [ng-class 推荐姿势](#ng-class-推荐姿势)
-        * [ng-class 入坑指北](#ng-class-入坑指北)
-    * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
-    * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
-    * [4.4 条件单元模板](#44-条件单元模板)
-* [5 ui-grid 使用](#5-ui-grid-使用)
+    * [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
+    * [1 ng-grid-弃用](#1-ng-grid-弃用)
+        * [1.1 开始使用](#11-开始使用)
+        * [1.2 监听部分变量](#12-监听部分变量)
+    * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
+        * [2.1 A string value in options.columnDefs is no longer supported.](#21-a-string-value-in-optionscolumndefs-is-no-longer-supported)
+        * [2.2 All columns within columnDefs must have a name or a field.](#22-all-columns-within-columndefs-must-have-a-name-or-a-field)
+        * [2.3 ui-grid uses an isolate scope](#23-ui-grid-uses-an-isolate-scope)
+        * [2.4 Some features previously included in the base are now plugins.](#24-some-features-previously-included-in-the-base-are-now-plugins)
+    * [3 ng-grid option](#3-ng-grid-option)
+        * [3.1 Grid Options](#31-grid-options)
+        * [3.2 ColumnDefs Options](#32-columndefs-options)
+    * [4 tips](#4-tips)
+        * [4.1 使用 ng-class 动态变换样式](#41-使用-ng-class-动态变换样式)
+            * [ng-class 使用](#ng-class-使用)
+            * [ng-class 推荐姿势](#ng-class-推荐姿势)
+            * [ng-class 入坑指北](#ng-class-入坑指北)
+        * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
+        * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
+        * [4.4 条件单元模板](#44-条件单元模板)
+    * [5 ui-grid 使用](#5-ui-grid-使用)
+* [6 常见问题](#6-常见问题)
+    * [6.1 单击按钮在 Celltemplate 中不起作用](#61-单击按钮在-celltemplate-中不起作用)
 
 <!-- vim-markdown-toc -->
 ## 0 ng-grid 与 ui-grid 选择
@@ -667,4 +669,25 @@ function($scope, i18nService) {
 
     getPage(1, $scope.gridOptions.paginationPageSize);
 });
+```
+# 6 常见问题
+
+## 6.1 单击按钮在 Celltemplate 中不起作用
+
+> * https://github.com/angular-ui/ui-grid/blob/master/3.0_UPGRADE.md
+> * https://stackoverflow.com/questions/28556260/button-click-does-not-work-in-celltemplate-angular-grid
+
+> 需要使用 grid.appScope.
+```
+$scope.gridScope = $scope;
+$scope.gridOptions = {
+  columnDefs = [
+    { name: 'edit', displayName: 'Edit', cellTemplate: '<button ng-click="grid.appScope.edit(row.entity)" >Edit</button>' }
+  ],
+  data: myData
+};
+
+$scope.edit = function( entity ) {
+  ...some custom function using entity...
+};
 ```
