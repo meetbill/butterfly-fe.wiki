@@ -11,7 +11,7 @@ Changelog
 
 ## 2.2.7 20200616
 ### Changed
-> Request 添加 put 方法
+> Request 添加 put 方法 [commit](https://github.com/meetbill/butterfly-fe/commit/c316b930413d9bc25721f860ed9cbe71e79b2a33)
 
 ## 2.2.6 20200222
 ### Changed
