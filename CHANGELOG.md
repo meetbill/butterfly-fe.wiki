@@ -3,6 +3,10 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.8 20200706
+### Changed
+> 将 toaster-container 添加至 "src/static/tpl/app.html"，这样无需再到子页面中添加 toaster-container
+
 ## 2.2.7 20200616
 ### Changed
 > Request 添加 put 方法
