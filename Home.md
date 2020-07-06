@@ -49,6 +49,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [AngularJS 例子](https://www.runoob.com/angularjs/angularjs-examples.html)
 >     * [url 上添加随机数防止缓存](https://www.jianshu.com/p/c40d6f5aef40)
 >     * [angularjs 中的 iframe 标签 ng-src 路径](https://github.com/meetbill/butterfly-fe/wiki/angularjs_iframe)
+>     * [angularjs 中回车键触发某一事件的方法](https://github.com/meetbill/butterfly-fe/wiki/angularjs_myKeyup)
 > * Angulr
 >   * [Angulr demo](https://github.com/meetbill/butterfly-fe/wiki/Angulr_demo)
 >   * [Angulr 首页](https://github.com/meetbill/butterfly-fe/wiki/Angulr_index)
