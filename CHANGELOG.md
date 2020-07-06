@@ -8,6 +8,8 @@ Changelog
 > 将 toaster-container 添加至 "src/static/tpl/app.html"，这样无需再到子页面中添加 toaster-container [commit](https://github.com/meetbill/butterfly-fe/commit/f00ddd78bfdc7feeb63706254eb67554b93cd168)
 
 > 使用 Request 时，当状态码非 200 时，如果返回数据中含有 stat/message 字段，会以 stat/message 字段返回错误信息 [commit](https://github.com/meetbill/butterfly-fe/commit/2e8d7ed8936ba8bef405a550531f11c97078a36b)
+### Fixed
+> 修复 Request 组件中检测 response 的 code 为 0 时，不显示通知 bug [commit](https://github.com/meetbill/butterfly-fe/commit/329f64681379fefb17884775936d159e6c2e8e65)
 
 ## 2.2.7 20200616
 ### Changed
