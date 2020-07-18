@@ -3,6 +3,10 @@ Changelog
 以下记录了项目中所有值得关注的变更内容，其格式基于 [Keep a Changelog]。
 
 本项目版本遵守 [Semantic Versioning] 和 [PEP-440]。
+## 2.2.9 20200718
+### Changed
+> 更新 [angular-ui-utils](https://github.com/AanZee/angular-ui-utils) from v0.2.3 to v2.0.0 , 并使用 min 文件 [commit](https://github.com/meetbill/butterfly-fe/commit/899ac2e80b81f394c6361c79f9e5c31f51ebe490)
+
 ## 2.2.8 20200706
 ### Changed
 > 将 toaster-container 添加至 "src/static/tpl/app.html"，这样无需再到子页面中添加 toaster-container [commit](https://github.com/meetbill/butterfly-fe/commit/f00ddd78bfdc7feeb63706254eb67554b93cd168)
