@@ -60,6 +60,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
 >   * 路由
 >     * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
+>     * [url 参数，stateprovider](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router-stateprovider)
 >   * 表格(分页，搜索，编辑)---后端实现分页和搜索，前端实现编辑
 >     * [ ] 外部链接: [Jquery 表格 DataTables](https://github.com/DataTables/DataTables) --- 6.4k star(官方编辑功能需要收费)
 >     * [X] [AngularJs-grid(ng-grid 和 ui-grid) 可配置的表格(涉及部分 ng-class 使用)](https://github.com/meetbill/butterfly-fe/wiki/AngularJS-grid)---[中文 API](https://blog.csdn.net/vesong87/category_6839381.html) --- 5.3k star
