@@ -113,3 +113,4 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 ### todo
 
 > angular-breadcrumb, 从路由器的用户界面状态生成面包屑
+> 提供一个 Python 脚本，用于生成一个新的应用
