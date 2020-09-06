@@ -2,6 +2,7 @@
 
 https://github.com/angular-ui/ui-router/wiki/URL-Routing#url-parameters
 
+## 路由
 
 参数以 Json 格式传入: ui-sref="articles.page({pageType: 'news', pageId: 0})", 可以对应三种url形式：
 
@@ -40,4 +41,15 @@ url: "/articles",
 params: { type: null, id: null },
 templateUrl: 'contacts.html'})
 
+```
+## controller
+```
+.controller('MainRootCtrl', function($scope, $state, $stateParams) {
+    //..
+    var foo = $stateParams.foo; //getting fooVal
+    var bar = $stateParams.bar; //getting barVal
+    //..
+    $scope.state = $state.current
+    $scope.params = $stateParams; 
+})
 ```
