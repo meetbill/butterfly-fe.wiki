@@ -68,6 +68,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >     * [ ] 外部链接: [ng-table](http://esvit.github.io/ng-table/#/) --- 2.8k star (bfe 使用) 客户端分页
 >     * [X] [Angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable) --- 2k star
 >     * [X] 外部链接: [ui.bootstrap](https://angular-ui.github.io/bootstrap/) 默认已导入(分页可直接使用)
+>       * [文档](https://www.cnblogs.com/pilixiami/p/5634405.html)
 >     * [ ] 外部链接: [bootstrap-table](https://github.com/wenzhixin/bootstrap-table) --- 10.3k star
 >   * 表单
 >     * [Angular-xeditable](https://github.com/meetbill/butterfly-fe/wiki/angular-xeditable)
