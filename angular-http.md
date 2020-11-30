@@ -208,7 +208,7 @@ Request.post("/bianque/api",
 ```
 > 设置不进行弹出消息
 ```
-如 get 请求
+可参考 get 请求示例
 ```
 
 ## 4 封装 http 请求实现
