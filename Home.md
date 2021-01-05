@@ -59,7 +59,7 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 > * Angulr 组件
 >   * 菜单
 >     * [动态控制侧边栏菜单](https://github.com/meetbill/butterfly-fe/wiki/angular-menu)
->   * 路由
+>   * 路由(导航)
 >     * [angular-ui-router 及惰性加载](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router)
 >     * [url 参数，stateprovider](https://github.com/meetbill/butterfly-fe/wiki/angular-ui-router-stateprovider)
 >   * 表格(分页，搜索，编辑)---后端实现分页和搜索，前端实现编辑
