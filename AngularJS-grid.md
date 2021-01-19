@@ -4,7 +4,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [0 ng-grid 与 ui-grid 选择](#0-ng-grid-与-ui-grid-选择)
-* [1 ng-grid-弃用](#1-ng-grid-弃用)
+* [1 ng-grid【弃用】](#1-ng-grid弃用)
     * [1.1 开始使用](#11-开始使用)
     * [1.2 监听部分变量](#12-监听部分变量)
 * [2 Module name has changed from nggrid to ui.grid](#2-module-name-has-changed-from-nggrid-to-uigrid)
@@ -23,6 +23,7 @@
     * [4.2 ng-grid 中按钮设置和 cell 一样宽度](#42-ng-grid-中按钮设置和-cell-一样宽度)
     * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
     * [4.4 条件单元模板](#44-条件单元模板)
+    * [4.5 浏览器中动态变更页码等参数](#45-浏览器中动态变更页码等参数)
 * [5 ui-grid 使用](#5-ui-grid-使用)
 * [6 常见问题](#6-常见问题)
     * [6.1 单击按钮在 Celltemplate 中不起作用](#61-单击按钮在-celltemplate-中不起作用)
@@ -37,7 +38,7 @@ ng-grid 是实现了基本的表格样式需求，ui-grid 要更加强大，里�
 
 ng-grid 表格中内容无法复制，表格宽度无法动态调整等等，所以建议还是使用新的 [ui-grid](https://github.com/angular-ui/ui-grid)
 
-## 1 ng-grid-弃用
+## 1 ng-grid【弃用】
 
 [测试 ng-grid](http://plnkr.co/edit/YeBqa8d6aD61in6YEiW5?p=preview)
 
@@ -395,6 +396,49 @@ cellTemplate : '<span class="label" ng-class="{\'label-warning\' : row.entity.st
 更新成 ui.grid 后，cellTemplate 使用变量函数时，需要加 `grid.appScope.`，如果方法和 grid 不在同一个 controller 中时，可以不加
 
 参考：[ui-grid angularjs 中的条件单元模板](https://answer-id.com/59810609)
+
+### 4.5 浏览器中动态变更页码等参数
+
+```
+var getPagedDataAsync = function (curPage) {
+    setTimeout(function () {
+        var data;
+        var params = {};
+
+        params['item_type'] = $stateParams.item_type;
+        params['item_id'] = $stateParams.item_id;
+
+        if (curPage) {
+            params['page_index'] = curPage;
+        }
+
+        // update url, 添加下面一行 <===============================================
+        $state.go('.', params,  {notify: false});
+
+        if ($scope.searchValue) {
+            params[$scope.selectedName] = $scope.searchValue;
+        }
+
+        params['page_size'] = 15;
+
+        Request.get('/wuxing/item_history_list?' + $httpParamSerializer(params),
+            function (res) {
+                if (res.data.list)
+                {
+                    $scope.myData = res.data.list;
+                    $scope.gridOptions.totalItems = res.data.total;
+                }
+                else
+                {
+                    $scope.myData = [];
+                    $scope.gridOptions.totalItems = 0;
+                }
+            }, false, true
+        );
+    },
+    100);
+};
+```
 
 ## 5 ui-grid 使用
 ```
