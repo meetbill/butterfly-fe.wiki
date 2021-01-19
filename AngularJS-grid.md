@@ -24,6 +24,8 @@
     * [4.3 自定义模板内容如何居中](#43-自定义模板内容如何居中)
     * [4.4 条件单元模板](#44-条件单元模板)
     * [4.5 浏览器中动态变更页码等参数](#45-浏览器中动态变更页码等参数)
+        * [4.5.1 router](#451-router)
+        * [4.5.2 controller](#452-controller)
 * [5 ui-grid 使用](#5-ui-grid-使用)
 * [6 常见问题](#6-常见问题)
     * [6.1 单击按钮在 Celltemplate 中不起作用](#61-单击按钮在-celltemplate-中不起作用)
@@ -399,46 +401,66 @@ cellTemplate : '<span class="label" ng-class="{\'label-warning\' : row.entity.st
 
 ### 4.5 浏览器中动态变更页码等参数
 
+以【wuxing】history 列表举例
+
+#### 4.5.1 router
+
 ```
-var getPagedDataAsync = function (curPage) {
-    setTimeout(function () {
-        var data;
-        var params = {};
-
-        params['item_type'] = $stateParams.item_type;
-        params['item_id'] = $stateParams.item_id;
-
-        if (curPage) {
-            params['page_index'] = curPage;
-        }
-
-        // update url, 添加下面一行 <===============================================
-        $state.go('.', params,  {notify: false});
-
-        if ($scope.searchValue) {
-            params[$scope.selectedName] = $scope.searchValue;
-        }
-
-        params['page_size'] = 15;
-
-        Request.get('/wuxing/item_history_list?' + $httpParamSerializer(params),
-            function (res) {
-                if (res.data.list)
-                {
-                    $scope.myData = res.data.list;
-                    $scope.gridOptions.totalItems = res.data.total;
-                }
-                else
-                {
-                    $scope.myData = [];
-                    $scope.gridOptions.totalItems = 0;
-                }
-            }, false, true
-        );
-    },
-    100);
-};
+state('app.wuxing.item_history_list', {
+    url: '/item_history_list?item_type&item_id&page_index',
+    templateUrl: 'static/tpl/wuxing/item_history_list.html',
+    resolve: load(['ui.grid', 'ui.grid.resizeColumns','ui.grid.pagination' ,'static/js/controllers/wuxing/item_history.js'])
+})
 ```
+
+
+#### 4.5.2 controller
+```
+var app = angular.module('app');
+app.controller('WuxingItemHistoryListCtrl', ['$scope', '$modal', 'i18nService', 'Request', '$httpParamSerializer', '$stateParams', '$state',
+function ($scope, $modal, i18nService, Request, $httpParamSerializer, $stateParams, $state) {
+    var getPagedDataAsync = function (curPage) {
+        setTimeout(function () {
+            var data;
+            var params = {};
+
+            params['item_type'] = $stateParams.item_type;
+            params['item_id'] = $stateParams.item_id;
+
+            if (curPage) {
+                params['page_index'] = curPage;
+            }
+
+            // update url, 添加下面一行 <===============================================
+            $state.go('.', params,  {notify: false});
+
+            if ($scope.searchValue) {
+                params[$scope.selectedName] = $scope.searchValue;
+            }
+
+            params['page_size'] = 15;
+
+            Request.get('/wuxing/item_history_list?' + $httpParamSerializer(params),
+                function (res) {
+                    if (res.data.list)
+                    {
+                        $scope.myData = res.data.list;
+                        $scope.gridOptions.totalItems = res.data.total;
+                    }
+                    else
+                    {
+                        $scope.myData = [];
+                        $scope.gridOptions.totalItems = 0;
+                    }
+                }, false, true
+            );
+        },
+        100);
+    };
+}]);
+```
+
+[修改 URL 参数，而不重新刷新视图的方法](https://github.com/meetbill/butterfly-fe/issues/3)
 
 ## 5 ui-grid 使用
 ```
@@ -735,3 +757,4 @@ $scope.edit = function( entity ) {
   ...some custom function using entity...
 };
 ```
+
