@@ -85,6 +85,8 @@ AngularJS：将浏览器吸收为应用程序的基础（适合单页应用）
 >   * 图表
 >     * [JointJS 流程图](https://github.com/meetbill/butterfly-fe/wiki/JointJS)-------已作废
 >     * [angular-echarts](https://github.com/meetbill/angular-echarts) 百度 echarts
+>   * 时间选择
+>     * [dangrossman/daterangepicker](https://github.com/dangrossman/daterangepicker)
 > * [更新日志](https://github.com/meetbill/butterfly-fe/wiki/CHANGELOG)
 > * 牛刀小试
 >   * [操作步骤](https://github.com/meetbill/butterfly-fe/wiki/A_start)
